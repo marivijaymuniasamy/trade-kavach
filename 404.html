@@ -1,0 +1,13 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Opening TradeKavach</title>
+<script>
+(function(){
+  var parts=location.pathname.split('/').filter(Boolean);
+  if(/index\.html$/.test(location.pathname))return;            // avoid redirect loops
+  var base=(location.hostname.slice(-10)==='github.io'&&parts.length)?'/'+parts[0]+'/':'/';
+  location.replace(base+'index.html'+location.hash);
+})();
+</script></head>
+<body style="margin:0;background:#0a0f1e;color:#e7ecf7;font-family:Roboto,Arial,sans-serif;display:grid;place-items:center;min-height:100vh;text-align:center">
+<div><p style="font-size:18px">Opening TradeKavach&hellip;</p>
+<p style="color:#8d99b8;font-size:14px">If nothing happens, index.html is missing from the top level of the repository.</p></div></body></html>
