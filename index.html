@@ -416,6 +416,42 @@ code{background:var(--panel2);border:1px solid var(--border);border-radius:5px;p
 .bottomnav button.on[data-tab="live"]:before{background:var(--live)}
 .bottomnav button.on[data-tab="review"]:before{background:var(--rev)}
 @media(max-width:360px){.quick button{font-size:10.5px}.mode .mv{font-size:17px}}
+
+/* ===== v7 tranches ===== */
+.tc-tr{margin:10px 0 4px;border:1px solid var(--border);border-radius:12px;overflow:hidden}
+.tr-hd,.trow{display:grid;grid-template-columns:30px minmax(0,1fr) 100px minmax(0,.85fr);gap:8px;align-items:center}
+.tr-hd{padding:6px 10px;font-size:10.5px;color:var(--muted);text-transform:uppercase;font-weight:700;letter-spacing:.3px;background:var(--panel2)}
+.tr-hd span:last-child,.trow .tr-m{text-align:right}
+.trow{padding:7px 10px;border-top:1px solid var(--border);font-size:13px}
+.trow .tl{font-weight:800;color:var(--accent);font-size:12.5px}
+.trow .tq{font-weight:700;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.trow .tq small{display:block;color:var(--muted);font-weight:500;font-size:11px}
+.trow label{font-size:0;margin:0;display:block}
+.trow input{width:100%;min-height:40px;background:var(--in-bg);border:1px solid var(--border);border-radius:10px;padding:6px 8px;color:var(--text);font-size:15px;outline:none}
+.trow input:focus{border-color:var(--accent)}
+.trow .tr-m b{font-size:13px}.trow .tr-m small{display:block;color:var(--muted);font-size:11px}
+.tc-acts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:9px}
+.tc-acts .btn{width:100%;padding:8px 4px;font-size:12.5px}
+.merge-box{background:rgba(79,140,255,.10);border:1px solid rgba(79,140,255,.4);border-radius:14px;padding:11px 12px;margin-bottom:11px;font-size:13.5px;line-height:1.5;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.trc{border:1px solid var(--border);border-radius:14px;padding:11px 12px;margin-bottom:10px;background:var(--panel2)}
+.trc.sold{border-style:dashed;opacity:.95}
+.trc-h{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.trc-h b{font-size:14.5px;white-space:nowrap}.trc-h .muted{flex:1;font-size:12px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.trc-h .icon-btn{width:38px;height:38px;font-size:15px}
+.lm{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;font-size:12.5px;margin-top:8px}
+.lm b{font-variant-numeric:tabular-nums}
+.lot-m .msg{font-size:12px;margin-top:4px}
+.more-m{margin-top:8px}.more-m summary{font-size:12.5px;color:var(--accent);font-weight:700;cursor:pointer;padding:4px 0}
+.ps-kv{margin:2px 0 8px}
+.srow{display:grid;grid-template-columns:minmax(0,1fr) 88px auto;gap:8px;align-items:center;padding:9px 0;border-bottom:1px solid var(--border);font-size:13.5px}
+.srow .si small{display:block;color:var(--muted);font-size:11.5px;margin-top:2px}
+.srow input{min-height:44px;background:var(--in-bg);border:1px solid var(--border);border-radius:11px;padding:8px 10px;color:var(--text);font-size:16px;width:100%;outline:none}
+.srow input:focus{border-color:var(--accent)}
+.mg-h{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.mg-h small{font-weight:500;text-transform:none;letter-spacing:0;color:var(--muted);font-size:11.5px}
+.mg-h .lnk{min-height:28px;padding:2px 6px;font-size:12.5px;text-transform:none;letter-spacing:0}
+.join-box{margin-top:10px;background:rgba(79,140,255,.08);border:1px solid rgba(79,140,255,.35);border-radius:12px;padding:10px;line-height:1.45;font-size:13.5px}
+.qa-out .g{color:var(--green);font-weight:700}
 </style>
 </head>
 <body>
@@ -437,7 +473,7 @@ code{background:var(--panel2);border:1px solid var(--border);border-radius:5px;p
         <select id="sortSel" aria-label="Sort trades"><option value="default">Open first</option><option value="risk">Open risk &#8595;</option><option value="pnl">P&amp;L high &#8594; low</option><option value="pnlA">P&amp;L low &#8594; high</option><option value="size">Position size &#8595;</option><option value="dist">Closest to SL</option><option value="date">Newest first</option><option value="sym">Symbol A&#8211;Z</option></select></div>
     </div>
     <div id="tradeList"></div>
-    <p class="hint center">Type <b>CMP</b> and <b>Trailing SL</b> right on a card. Tap a card for full details, charges and R-multiples.</p>
+    <p class="hint center">Type <b>CMP</b> and each tranche’s <b>Trailing SL</b> right on the card. Use <b>＋ Add tranche</b> for another buy and <b>⇣ Sell</b> to sell shares from the tranches you choose.</p>
   </section>
   <section id="live" class="pane"></section>
   <section id="review" class="pane"></section>
@@ -480,7 +516,7 @@ var PALETTE=['#4f8cff','#8b5cf6','#06b6d4','#22c55e','#f59e0b','#ec4899','#14b8a
 var hasLS=(function(){try{var k='__t';localStorage.setItem(k,'1');localStorage.removeItem(k);return true;}catch(e){return false;}})();
 
 function uid(){return 't'+Date.now().toString(36)+Math.random().toString(36).slice(2,8);}
-function blankTrade(){return {id:uid(),date:'',symbol:'',product:'CNC',exchange:'NSE',sector:'',setup:'',market:'',qty:'',bp:'',isl:'',tsl:'',cmp:'',target:'',exitDate:'',exitPrice:'',notes:''};}
+function blankTrade(){return {id:uid(),pid:'',tr:'',date:'',symbol:'',product:'CNC',exchange:'NSE',sector:'',setup:'',market:'',qty:'',bp:'',isl:'',tsl:'',cmp:'',target:'',exitDate:'',exitPrice:'',notes:'',tnote:'',sellId:'',noDP:''};}
 function sampleState(){return {settings:Object.assign({},DEFAULT_SETTINGS),trades:SAMPLE.map(function(s){return Object.assign(blankTrade(),s);})};}
 function load(){
   if(hasLS){try{var raw=localStorage.getItem(STORE_KEY);if(raw){var s=JSON.parse(raw);if(!s.settings||s.settings.availFunds===undefined)NEED_MIGRATE=true;return normalise(s);}}catch(e){}}
@@ -489,7 +525,7 @@ function load(){
 function normalise(s){
   var out={settings:Object.assign({},DEFAULT_SETTINGS,(s&&s.settings)||{}),trades:[]};
   var arr=Array.isArray(s)?s:((s&&s.trades)||[]);
-  out.trades=arr.map(function(t){var b=blankTrade();Object.keys(b).forEach(function(k){if(t[k]!==undefined&&t[k]!==null)b[k]=t[k];});if(!b.id)b.id=uid();return b;});
+  out.trades=arr.map(function(t){var b=blankTrade();Object.keys(b).forEach(function(k){if(t[k]!==undefined&&t[k]!==null)b[k]=t[k];});if(!b.id)b.id=uid();if(!b.pid)b.pid=b.id;if(!b.tr)b.tr='1';return b;});
   return out;
 }
 var NEED_MIGRATE=false;
@@ -556,7 +592,101 @@ function maxQtyFor(bp,sl,budget,prod,ex,S){
 function allowedQty(t,c,sl,budget,qMax){var cmp=num(t.cmp),px=Math.min(sl,cmp),q=qMax;var l=-lockAt(t,c,px,q);if(l<=budget)return q;q=Math.floor(budget*q/l);while(q>0&&-lockAt(t,c,px,q)>budget)q--;return Math.max(q,0);}
 function trailCand(c,t,S){var bp=num(t.bp),cmp=num(t.cmp),base=S.includeCharges?c.be:bp,n=round2(base+S.trailLock/100*(cmp-base)),dist=(cmp-n)/cmp*100;return {n:n,dist:dist,base:base,ok:cmp>base&&n>c.esl&&dist>=S.nearSL};}
 function sum(arr,f){return arr.reduce(function(s,x){var v=f(x);return s+(ok(v)?v:0);},0);}
-function symOf(t){return t.symbol?String(t.symbol):'(unnamed)';}
+function symOf(t){var s=t.symbol?String(t.symbol):'(unnamed)';if(t._agg)return s;var mm=trMeta()[t.pid||t.id];return mm&&mm.n>1?s+' \u00b7 T'+(+t.tr||1):s;}
+
+
+/* =====================================================================
+   POSITIONS & TRANCHES (v7)
+   Each record in state.trades is a tranche segment (lot). Lots sharing a
+   pid form one position. Partial sells split a lot into an open part and
+   a closed part (same pid + tranche no.).
+   ===================================================================== */
+var TRC=null;
+function pidOf(t){return t.pid||t.id;}
+function trMeta(){
+  if(!TRC||TRC.src!==state.trades||TRC.len!==state.trades.length){var mm={};state.trades.forEach(function(t){var k=pidOf(t),o=mm[k]||(mm[k]={trs:{},n:0,maxTr:0}),tr=+t.tr||1;if(!o.trs[tr]){o.trs[tr]=1;o.n++;}if(tr>o.maxTr)o.maxTr=tr;});TRC={src:state.trades,len:state.trades.length,m:mm};}
+  return TRC.m;
+}
+function plainSym(t){return t.symbol?String(t.symbol):'(unnamed)';}
+function trNo(t){return +t.tr||1;}
+function trLabel(t){return 'T'+trNo(t);}
+function lotsOf(pid,arr){return (arr||state.trades).filter(function(t){return pidOf(t)===pid;});}
+function nextTr(pid,arr){var mx=0;(arr||state.trades).forEach(function(t){if(pidOf(t)===pid)mx=Math.max(mx,trNo(t));});return mx+1;}
+function openLotsOf(pid,arr){return lotsOf(pid,arr).filter(function(t){return num(t.exitPrice)===null&&num(t.qty)>0;}).sort(function(a,b){return trNo(a)-trNo(b)||((a.date||'')<(b.date||'')?-1:1);});}
+function openPosFor(sym,exceptPid){sym=String(sym||'').trim().toUpperCase();if(!sym)return null;var seen={};for(var i=0;i<state.trades.length;i++){var t=state.trades[i],k=pidOf(t);if(seen[k]||k===exceptPid)continue;seen[k]=1;if(String(t.symbol||'').toUpperCase()===sym&&openLotsOf(k).length)return k;}return null;}
+/* DP charge (delivery) is levied once per scrip per sell, not per tranche */
+function dpLead(t){
+  if(num(t.exitPrice)!==null)return !(t.noDP==='1'||t.noDP===true);
+  if(!t.pid)return true;
+  for(var i=0;i<state.trades.length;i++){var o=state.trades[i];if(pidOf(o)===t.pid&&num(o.exitPrice)===null&&num(o.qty)>0)return o===t||o.id===t.id;}
+  return true;
+}
+var ST_ORDER=['No SL','SL Breached','At Risk','Break-even','Profit Locked'];
+function sumParts(rows,key){var p={brok:0,stt:0,txn:0,sebi:0,gst:0,stamp:0,dp:0,total:0};rows.forEach(function(x){var q=x.c[key];if(q)Object.keys(p).forEach(function(k){p[k]+=q[k]||0;});});return p;}
+function aggOpen(rows,S){
+  var cap=S.capital,t0=rows[0].t,c={valid:true,open:true,closed:false,prod:rows[0].c.prod,ex:rows[0].c.ex,agg:true};
+  ['invested','value','pnl','grossPnl','netPnl','buyChg','sellChg','charges','openRisk','capAtRisk','lockedPnl','lockedProfit','profitAtRisk','capitalPortion','sellAtSL'].forEach(function(k){c[k]=sum(rows,function(x){return x.c[k];});});
+  var qty=sum(rows,function(x){return num(x.t.qty);}),cmp=num(t0.cmp);c.qty=qty;c.nLots=rows.length;
+  c.buyParts=sumParts(rows,'buyParts');c.sellParts=sumParts(rows,'sellParts');
+  var allR=rows.every(function(x){return ok(x.c.initRisk);});c.initRisk=allR?sum(rows,function(x){return x.c.initRisk;}):null;
+  c.initRiskCap=(c.initRisk!==null&&cap)?c.initRisk/cap*100:null;
+  c.rps=rows.every(function(x){return x.c.rps!==null&&x.c.rps!==undefined;})&&qty?sum(rows,function(x){return x.c.rps*num(x.t.qty);})/qty:null;
+  c.pnlPct=c.invested?c.pnl/c.invested*100:null;c.costPct=c.invested?c.charges/c.invested*100:null;
+  c.posPct=cap?c.value/cap*100:null;c.openRiskCap=cap?c.openRisk/cap*100:null;c.capAtRiskCap=cap?c.capAtRisk/cap*100:null;
+  c.openRiskPS=qty?c.openRisk/qty:0;c.openRiskPct=cmp?c.openRiskPS/cmp*100:null;
+  c.noSL=rows.some(function(x){return x.c.noSL;});
+  c.r=c.initRisk?c.pnl/c.initRisk:null;c.rLocked=(c.initRisk&&!c.noSL)?c.lockedPnl/c.initRisk:null;
+  c.giveback=c.pnl>0?c.openRisk/c.pnl*100:null;
+  var d=rows.filter(function(x){return ok(x.c.distSL);}).map(function(x){return x.c.distSL;});c.distSL=c.noSL?null:(d.length?Math.min.apply(null,d):null);
+  var sl=rows.filter(function(x){return ok(x.c.esl);});
+  c.esl=(!c.noSL&&sl.length===rows.length&&qty)?sum(sl,function(x){return x.c.esl*num(x.t.qty);})/qty:null;
+  c.eslMin=sl.length?Math.min.apply(null,sl.map(function(x){return x.c.esl;})):null;c.eslMax=sl.length?Math.max.apply(null,sl.map(function(x){return x.c.esl;})):null;
+  c.slWidened=rows.some(function(x){return x.c.slWidened;});
+  c.be=qty?sum(rows,function(x){return (x.c.be||0)*num(x.t.qty);})/qty:null;
+  var tg=num(t0.target);c.targetHit=tg!==null&&cmp!==null&&cmp>=tg;c.rr=(tg!==null&&ok(c.esl)&&cmp>c.esl)?(tg-cmp)/(cmp-c.esl):null;
+  var pr=rows.filter(function(x){return ok(x.c.plannedRR);});c.plannedRR=pr.length===rows.length&&qty?sum(pr,function(x){return x.c.plannedRR*num(x.t.qty);})/qty:null;
+  var ds=rows.filter(function(x){return ok(x.c.days);}).map(function(x){return x.c.days;});c.days=ds.length?Math.max.apply(null,ds):null;
+  c.status=ST_ORDER.filter(function(s){return rows.some(function(x){return x.c.status===s;});})[0]||rows[0].c.status;
+  var dates=rows.map(function(x){return x.t.date||'';}).filter(Boolean).sort();
+  var t={_agg:true,id:t0.id,pid:pidOf(t0),symbol:t0.symbol,product:t0.product,exchange:t0.exchange,qty:String(qty),bp:String(qty?Math.round(c.invested/qty*10000)/10000:''),cmp:t0.cmp,target:t0.target,sector:t0.sector,setup:t0.setup,market:t0.market,notes:t0.notes,date:dates[0]||'',isl:'',tsl:'',exitPrice:'',exitDate:''};
+  return {t:t,c:c,lots:rows};
+}
+function aggClosed(rows,S){
+  var cap=S.capital,c={valid:true,open:false,closed:true,prod:rows[0].c.prod,ex:rows[0].c.ex,agg:true};
+  ['invested','value','pnl','grossPnl','netPnl','buyChg','sellChg','charges'].forEach(function(k){c[k]=sum(rows,function(x){return x.c[k];});});
+  var qty=sum(rows,function(x){return num(x.t.qty);});c.qty=qty;c.nLots=rows.length;
+  c.buyParts=sumParts(rows,'buyParts');c.sellParts=sumParts(rows,'sellParts');
+  var allR=rows.every(function(x){return ok(x.c.initRisk);});c.initRisk=allR?sum(rows,function(x){return x.c.initRisk;}):null;
+  c.initRiskCap=(c.initRisk!==null&&cap)?c.initRisk/cap*100:null;
+  c.rps=rows.every(function(x){return x.c.rps!==null&&x.c.rps!==undefined;})&&qty?sum(rows,function(x){return x.c.rps*num(x.t.qty);})/qty:null;
+  c.r=c.initRisk?c.pnl/c.initRisk:null;c.pnlPct=c.invested?c.pnl/c.invested*100:null;c.costPct=c.invested?c.charges/c.invested*100:null;
+  c.be=qty?sum(rows,function(x){return (x.c.be||0)*num(x.t.qty);})/qty:null;
+  var sl=rows.filter(function(x){return ok(x.c.esl);});c.esl=sl.length===rows.length&&qty?sum(sl,function(x){return x.c.esl*num(x.t.qty);})/qty:null;
+  c.slWidened=rows.some(function(x){return x.c.slWidened;});
+  var pr=rows.filter(function(x){return ok(x.c.plannedRR);});c.plannedRR=pr.length===rows.length&&qty?sum(pr,function(x){return x.c.plannedRR*num(x.t.qty);})/qty:null;
+  var dates=rows.map(function(x){return x.t.date||'';}).filter(Boolean).sort(),exits=rows.map(function(x){return x.t.exitDate||'';}).filter(Boolean).sort();
+  c.days=daysBetween(dates[0]||'',exits[exits.length-1]||'');
+  c.status=c.pnl>0?'Closed \u00b7 Win':(c.pnl<0?'Closed \u00b7 Loss':'Closed \u00b7 BE');
+  var lead=rows.slice().sort(function(a,b){return trNo(a.t)-trNo(b.t);})[0].t;
+  var isl=rows.every(function(x){return num(x.t.isl)!==null;})&&qty?sum(rows,function(x){return num(x.t.isl)*num(x.t.qty);})/qty:null;
+  var t={_agg:true,id:lead.id,pid:pidOf(lead),symbol:lead.symbol,product:lead.product,exchange:lead.exchange,qty:String(qty),bp:String(qty?Math.round(c.invested/qty*10000)/10000:''),exitPrice:String(qty?Math.round(c.value/qty*10000)/10000:''),exitDate:exits[exits.length-1]||'',date:dates[0]||'',isl:isl!==null?String(Math.round(isl*100)/100):'',tsl:'',cmp:lead.cmp,target:lead.target,sector:lead.sector,setup:lead.setup,market:lead.market,notes:lead.notes};
+  return {t:t,c:c,lots:rows};
+}
+/* Sell from chosen lots at px. list=[{id,q}]; works on any trades array (what-ifs too) */
+function sellLots(arr,list,px,date,note){
+  var sid=uid(),first=true,done=[];
+  list.forEach(function(it){var t=arr.filter(function(x){return x.id===it.id;})[0];if(!t)return;var tq=num(t.qty),k=Math.min(tq,num(it.q)||0);if(!(k>0))return;var tgt;
+    if(k>=tq)tgt=t;else{tgt=JSON.parse(JSON.stringify(t));tgt.id=uid();tgt.qty=String(k);t.qty=String(Math.round((tq-k)*1e6)/1e6);arr.splice(arr.indexOf(t)+1,0,tgt);}
+    tgt.exitPrice=String(px);tgt.exitDate=date;tgt.sellId=sid;tgt.noDP=first?'':'1';if(note)tgt.tnote=((tgt.tnote||'')+' '+note).trim();first=false;done.push(tgt.id);});
+  return done;
+}
+/* Undo one sell segment: merge back into its open tranche, or reopen it */
+function undoSell(arr,lot){
+  var src=arr.filter(function(o){return o!==lot&&pidOf(o)===pidOf(lot)&&trNo(o)===trNo(lot)&&num(o.exitPrice)===null&&num(o.bp)===num(lot.bp);})[0];
+  if(lot.sellId&&lot.noDP!=='1'){var mate=arr.filter(function(o){return o!==lot&&o.sellId===lot.sellId;})[0];if(mate)mate.noDP='';}
+  if(src){src.qty=String(num(src.qty)+num(lot.qty));arr.splice(arr.indexOf(lot),1);}
+  else{lot.exitPrice='';lot.exitDate='';lot.sellId='';lot.noDP='';}
+}
 
 /* =====================================================================
    CORE ENGINE: per-trade calculations
@@ -583,7 +713,7 @@ function calc(t){
   c.days=daysBetween(t.date,c.closed?(t.exitDate||''):todayISO());
   if(mark===null){c.status='Need CMP';return c;}
   c.value=mark*qty;
-  c.sellParts=chg('sell',c.value,prod,ex,S);c.sellChg=c.sellParts.total;
+  c.sellParts=chg('sell',c.value,prod,ex,S);if(c.sellParts.dp&&!dpLead(t)){c.sellParts=Object.assign({},c.sellParts);c.sellParts.total-=c.sellParts.dp;c.sellParts.dp=0;}c.sellChg=c.sellParts.total;
   c.charges=c.buyChg+c.sellChg;c.costPct=c.charges/c.invested*100;
   c.grossPnl=(mark-bp)*qty;c.netPnl=c.grossPnl-c.charges;
   c.pnl=inc?c.netPnl:c.grossPnl;c.pnlPct=c.pnl/c.invested*100;
@@ -596,7 +726,7 @@ function calc(t){
   c.posPct=cap?c.value/cap*100:null;
   c.noSL=c.esl===null;
   var exitPx=c.noSL?0:Math.min(c.esl,cmp);
-  c.sellAtSL=(!c.noSL&&exitPx>0)?chg('sell',exitPx*qty,prod,ex,S).total:0;
+  c.sellAtSL=(!c.noSL&&exitPx>0)?chg('sell',exitPx*qty,prod,ex,S).total:0;if(c.sellAtSL&&prod==='CNC'&&!dpLead(t))c.sellAtSL=Math.max(c.sellAtSL-S.dp,0);
   c.lockedPnl=c.noSL?-(c.invested+(inc?c.buyChg:0)):(exitPx-bp)*qty-(inc?c.buyChg+c.sellAtSL:0);
   c.openRisk=Math.max(c.pnl-c.lockedPnl,0);
   c.openRiskPS=c.openRisk/qty;
@@ -622,24 +752,32 @@ function calc(t){
    ===================================================================== */
 function portfolio(){
   var S=cfg(),cap=S.capital;
+  TRC=null;
   var rows=state.trades.map(function(t){return {t:t,c:calc(t)};});
   var open=rows.filter(function(x){return x.c.open;});
-  var closed=rows.filter(function(x){return x.c.valid&&x.c.closed&&ok(x.c.pnl);});
-  var P={cap:cap,S:S,rows:rows,open:open,closed:closed};
+  var closedLots=rows.filter(function(x){return x.c.valid&&x.c.closed&&ok(x.c.pnl);});
+  var gp={},order=[];
+  rows.forEach(function(x){var k=pidOf(x.t);if(!gp[k]){gp[k]={pid:k,open:[],sold:[],all:[],isOpen:false,agg:null};order.push(k);}var g=gp[k];g.all.push(x);if(x.c.open)g.open.push(x);else if(x.c.valid&&x.c.closed&&ok(x.c.pnl))g.sold.push(x);});
+  var openPos=[],closed=[],posList=[];
+  order.forEach(function(k){var g=gp[k];g.open.sort(function(a,b){return trNo(a.t)-trNo(b.t);});g.sold.sort(function(a,b){var da=a.t.exitDate||'',db=b.t.exitDate||'';return da<db?-1:da>db?1:trNo(a.t)-trNo(b.t);});
+    if(g.open.length){g.isOpen=true;g.agg=aggOpen(g.open,S);g.agg.sold=g.sold;g.agg.realised=sum(g.sold,function(x){return x.c.pnl;});openPos.push(g.agg);}
+    else if(g.sold.length&&!g.all.some(function(x){return num(x.t.exitPrice)===null;})){g.agg=aggClosed(g.sold,S);closed.push(g.agg);}
+    posList.push(g);});
+  var P={cap:cap,S:S,rows:rows,open:open,closed:closed,closedLots:closedLots,openPos:openPos,posList:posList,posMap:gp,nPos:openPos.length};
   P.invested=sum(open,function(x){return x.c.invested;});
   P.value=sum(open,function(x){return x.c.value;});
   P.unreal=sum(open,function(x){return x.c.pnl;});
   P.grossUnreal=sum(open,function(x){return x.c.grossPnl;});
   P.buyChgOpen=sum(open,function(x){return x.c.buyChg;});
   P.sellChgOpen=sum(open,function(x){return x.c.sellChg;});
-  P.chargesClosed=sum(closed,function(x){return x.c.charges;});
+  P.chargesClosed=sum(closedLots,function(x){return x.c.charges;});
   P.chargesTotal=P.buyChgOpen+P.sellChgOpen+P.chargesClosed;
-  P.grossAll=P.grossUnreal+sum(closed,function(x){return x.c.grossPnl;});
+  P.grossAll=P.grossUnreal+sum(closedLots,function(x){return x.c.grossPnl;});
   var parts={brok:0,stt:0,txn:0,sebi:0,gst:0,stamp:0,dp:0};
-  open.concat(closed).forEach(function(x){[x.c.buyParts,x.c.sellParts].forEach(function(p){if(p)Object.keys(parts).forEach(function(k){parts[k]+=p[k];});});});
+  open.concat(closedLots).forEach(function(x){[x.c.buyParts,x.c.sellParts].forEach(function(p){if(p)Object.keys(parts).forEach(function(k){parts[k]+=p[k];});});});
   P.chgParts=parts;
   P.unrealPct=P.invested?P.unreal/P.invested*100:0;
-  P.realised=sum(closed,function(x){return x.c.pnl;});
+  P.realised=sum(closedLots,function(x){return x.c.pnl;});
   P.equity=cap+P.realised+P.unreal;
   P.equityRet=cap?(P.equity/cap-1)*100:0;
   P.cash=cap+P.realised-P.invested-(S.includeCharges?P.buyChgOpen:0);
@@ -654,9 +792,9 @@ function portfolio(){
   P.worst=cap+P.realised+sum(open,function(x){return x.c.lockedPnl;});
   P.worstPct=cap?(P.worst/cap-1)*100:0;
   P.ddFromEquity=P.equity?(P.equity-P.worst)/P.equity*100:0;
-  P.winners=open.filter(function(x){return x.c.pnl>0;}).length;
-  P.losers=open.filter(function(x){return x.c.pnl<0;}).length;
-  P.largest=open.slice().sort(function(a,b){return (b.c.posPct||0)-(a.c.posPct||0);})[0]||null;
+  P.winners=openPos.filter(function(x){return x.c.pnl>0;}).length;
+  P.losers=openPos.filter(function(x){return x.c.pnl<0;}).length;
+  P.largest=openPos.slice().sort(function(a,b){return (b.c.posPct||0)-(a.c.posPct||0);})[0]||null;
   // sectors
   var sec={};open.forEach(function(x){var k=(x.t.sector||'').trim()||'Unassigned';sec[k]=(sec[k]||0)+x.c.value;});
   P.sectors=Object.keys(sec).map(function(k){return {name:k,value:sec[k],pct:cap?sec[k]/cap*100:0};}).sort(function(a,b){return b.value-a.value;});
@@ -683,9 +821,9 @@ function portfolio(){
   perf.avgHoldWin=hw.length?sum(hw,function(x){return x.c.days;})/hw.length:null;
   perf.avgHoldLoss=hl.length?sum(hl,function(x){return x.c.days;})/hl.length:null;
   var eq=cap,peak=cap,mdd=0,mddAbs=0,curve=[{label:'Start',y:cap}],cw=0,cl=0,mw=0,ml=0;
-  sorted.forEach(function(x){eq+=x.c.pnl;curve.push({label:symOf(x.t)+(x.t.exitDate?' \u00b7 '+fmtDate(x.t.exitDate):''),y:eq,pnl:x.c.pnl});
-    if(eq>peak)peak=eq;var dd=peak?(peak-eq)/peak*100:0;if(dd>mdd){mdd=dd;mddAbs=peak-eq;}
-    if(x.c.pnl>0){cw++;cl=0;}else if(x.c.pnl<0){cl++;cw=0;}else{cw=0;cl=0;}mw=Math.max(mw,cw);ml=Math.max(ml,cl);});
+  closedLots.slice().sort(function(a,b){var da=a.t.exitDate||a.t.date||'9999',db=b.t.exitDate||b.t.date||'9999';return da<db?-1:da>db?1:0;}).forEach(function(x){eq+=x.c.pnl;curve.push({label:symOf(x.t)+(x.t.exitDate?' \u00b7 '+fmtDate(x.t.exitDate):''),y:eq,pnl:x.c.pnl});
+    if(eq>peak)peak=eq;var dd=peak?(peak-eq)/peak*100:0;if(dd>mdd){mdd=dd;mddAbs=peak-eq;}});
+  sorted.forEach(function(x){if(x.c.pnl>0){cw++;cl=0;}else if(x.c.pnl<0){cl++;cw=0;}else{cw=0;cl=0;}mw=Math.max(mw,cw);ml=Math.max(ml,cl);});
   perf.curve=curve;perf.maxDD=mdd;perf.maxDDAbs=mddAbs;perf.maxWinStreak=mw;perf.maxLossStreak=ml;
   perf.retOnCap=cap?P.realised/cap*100:null;
   P.perf=perf;
@@ -697,13 +835,10 @@ function portfolio(){
    ===================================================================== */
 function actionPlan(P){
   var S=P.S,cap=P.cap,inc=S.includeCharges,items=[],A={openRisk:0,capAtRisk:0,lockedNet:0,freed:0,maxPos:0};
-  P.open.forEach(function(x){
+  var W=P.open.map(function(x){
     var t=x.t,c=x.c,bp=num(t.bp),cmp=num(t.cmp),q0=num(t.qty),q=q0,sl=c.esl,acts=[],base=inc?c.be:bp;
-    if(c.noSL){
-      var budget=cap*S.maxRiskPerTrade/100,s=bp-budget/q0;
-      if(!(s<cmp)||s<=0)s=cmp*0.95;
-      sl=round2(s);acts.push('Place stop-loss at \u2248 '+fmtPx(sl));
-    }else if(c.status==='SL Breached'){q=0;acts.push('Exit: price is at/below stop-loss');}
+    if(c.noSL){var budget=cap*S.maxRiskPerTrade/100,s=bp-budget/q0;if(!(s<cmp)||s<=0)s=cmp*0.95;sl=round2(s);acts.push('Place stop-loss at \u2248 '+fmtPx(sl));}
+    else if(c.status==='SL Breached'){q=0;acts.push('Exit: price is at/below stop-loss');}
     if(q>0&&!c.noSL){
       var isl=num(t.isl);
       if(c.slWidened&&isl!==null){sl=Math.max(sl,isl);acts.push('Restore SL to initial '+fmtPx(isl));}
@@ -711,20 +846,33 @@ function actionPlan(P){
       if(ok(c.giveback)&&c.giveback>=S.givebackAlert&&tc.ok&&tc.n>sl){sl=tc.n;acts.push('Trail SL to '+fmtPx(tc.n)+' (locks '+S.trailLock+'% of gain'+(inc?' after charges':'')+')');}
       else if(sl<base&&ok(c.r)&&c.r>=1&&(cmp-base)/cmp*100>=S.nearSL){sl=Math.ceil(base*100)/100;acts.push('Move SL to break-even '+fmtPx(sl)+(inc?' (incl. charges)':''));}
     }
-    if(q>0&&cap){
-      var maxVal=cap*S.maxPosition/100;
-      if(cmp*q>maxVal){var trim=Math.ceil((cmp*q-maxVal)/cmp);q-=trim;acts.push('Trim '+trim+' shares (\u2248 '+fmtINR(trim*cmp,0)+') to reach '+S.maxPosition+'% size');}
+    return {t:t,c:c,cmp:cmp,q0:q0,q:q,sl:sl,acts:acts};
+  });
+  if(cap){
+    var byPid={},ordr=[];W.forEach(function(w){var k=pidOf(w.t);if(!byPid[k]){byPid[k]=[];ordr.push(k);}byPid[k].push(w);});
+    ordr.forEach(function(k){
+      var ws=byPid[k].filter(function(w){return w.q>0;});if(!ws.length)return;var cmp=ws[0].cmp,maxVal=cap*S.maxPosition/100,multi=byPid[k].length>1;
+      ws.sort(function(a,b){return (a.sl-num(a.t.bp))-(b.sl-num(b.t.bp));});
+      var val=cmp*ws.reduce(function(s,w){return s+w.q;},0);
+      if(val>maxVal){var need=Math.ceil((val-maxVal)/cmp);ws.forEach(function(w){if(need<=0||w.q<=0)return;var k2=Math.min(w.q,need);w.q-=k2;need-=k2;w.acts.push('Trim '+k2+' shares (\u2248 '+fmtINR(k2*cmp,0)+')'+(multi?' from '+trLabel(w.t):'')+' to reach '+S.maxPosition+'% position size');});}
       var bud=cap*S.maxRiskPerTrade/100;
-      if(q>0&&-lockAt(t,c,Math.min(sl,cmp),q)>bud){var allowed=allowedQty(t,c,sl,bud,q);acts.push('Sell '+(q-allowed)+' more shares to meet '+S.maxRiskPerTrade+'% risk rule');q=allowed;}
-    }
-    var sold=q0-q,px=Math.min(sl,cmp);
+      function lossOf(w){return w.q>0?Math.max(-lockAt(w.t,w.c,Math.min(w.sl,cmp),w.q),0):0;}
+      function posLoss(){return ws.reduce(function(s,w){return s+lossOf(w);},0);}
+      var loss=posLoss();
+      if(loss>bud)ws.forEach(function(w){if(loss<=bud+1e-6||w.q<=0)return;var per=lossOf(w);if(per<=0)return;var allowed=allowedQty(w.t,w.c,w.sl,Math.max(bud-(loss-per),0),w.q);if(allowed<w.q){w.acts.push('Sell '+(w.q-allowed)+' more shares'+(multi?' of '+trLabel(w.t):'')+' to meet '+S.maxRiskPerTrade+'% risk rule');w.q=allowed;loss=posLoss();}});
+    });
+  }
+  var posVal={};
+  W.forEach(function(w){
+    var t=w.t,c=w.c,q=w.q,q0=w.q0,cmp=w.cmp,sl=w.sl,sold=q0-q,px=Math.min(sl,cmp);
     var lockRem=lockAt(t,c,px,q),nowRem=lockAt(t,c,cmp,q),soldPnl=lockAt(t,c,cmp,sold);
     var orisk=Math.max(nowRem-lockRem,0);
     A.openRisk+=orisk;A.capAtRisk+=Math.max(-lockRem,0);A.lockedNet+=lockRem+soldPnl;
     A.freed+=cmp*sold-(inc&&sold>0?chg('sell',cmp*sold,c.prod,c.ex,S).total:0);
-    var pp=cap?cmp*q/cap*100:0;if(pp>A.maxPos)A.maxPos=pp;
-    items.push({sym:symOf(t),acts:acts,sl0:c.esl,sl1:sl,q0:q0,q1:q,r0:c.openRisk,r1:orisk,lock0:c.lockedPnl,lock1:lockRem+soldPnl});
+    posVal[pidOf(t)]=(posVal[pidOf(t)]||0)+cmp*q;
+    items.push({sym:symOf(t),base:plainSym(t),pid:pidOf(t),acts:w.acts,sl0:c.esl,sl1:sl,q0:q0,q1:q,r0:c.openRisk,r1:orisk,lock0:c.lockedPnl,lock1:lockRem+soldPnl});
   });
+  Object.keys(posVal).forEach(function(k){var pp=cap?posVal[k]/cap*100:0;if(pp>A.maxPos)A.maxPos=pp;});
   A.heat=cap?A.openRisk/cap*100:0;A.capAtRiskPct=cap?A.capAtRisk/cap*100:0;
   A.worst=cap+P.realised+A.lockedNet;A.worstPct=cap?(A.worst/cap-1)*100:0;
   A.cash=P.cash+A.freed;A.cashPct=cap?A.cash/cap*100:0;
@@ -738,18 +886,18 @@ function actionPlan(P){
 function riskScore(P){
   var S=P.S,p=0,why=[];
   function pen(n,msg){if(n>0){p+=n;why.push('\u2212'+n+' '+msg);}}
-  if(!P.open.length)return {score:100,label:'No open exposure',cls:'ok',why:[]};
+  if(!P.nPos)return {score:100,label:'No open exposure',cls:'ok',why:[]};
   var r=S.maxHeat?P.heat/S.maxHeat:0;
   if(r>1)pen(Math.round(25+Math.min(15,(r-1)*30)),'heat above limit');else if(r>0.8)pen(10,'heat near limit');
   if(P.capAtRiskPct>S.maxHeat)pen(15,'capital-at-risk above limit');
-  var big=P.open.filter(function(x){return x.c.posPct>S.maxPosition;}).length;pen(Math.min(16,8*big),'oversized position'+(big>1?'s':''));
+  var big=P.openPos.filter(function(x){return x.c.posPct>S.maxPosition;}).length;pen(Math.min(16,8*big),'oversized position'+(big>1?'s':''));
   if(P.cash<0&&-P.cash>P.cap*0.01)pen(12,'over-deployed');else if(P.cash<0)pen(8,'fully deployed, no cash');else if(P.cashPct<S.minCash)pen(8,'low cash buffer');
-  var nosl=P.open.filter(function(x){return x.c.noSL;}).length;pen(Math.min(30,15*nosl),'no stop-loss');
-  var br=P.open.filter(function(x){return x.c.status==='SL Breached';}).length;pen(Math.min(20,10*br),'SL breached');
-  var ov=P.open.filter(function(x){return P.cap&&x.c.capAtRisk/P.cap*100>S.maxRiskPerTrade;}).length;pen(Math.min(18,6*ov),'risk/trade > '+S.maxRiskPerTrade+'%');
-  var wd=P.open.filter(function(x){return x.c.slWidened;}).length;pen(Math.min(16,8*wd),'widened stops');
+  var nosl=P.openPos.filter(function(x){return x.c.noSL;}).length;pen(Math.min(30,15*nosl),'no stop-loss');
+  var br=P.openPos.filter(function(x){return x.c.status==='SL Breached';}).length;pen(Math.min(20,10*br),'SL breached');
+  var ov=P.openPos.filter(function(x){return P.cap&&x.c.capAtRisk/P.cap*100>S.maxRiskPerTrade;}).length;pen(Math.min(18,6*ov),'risk/trade > '+S.maxRiskPerTrade+'%');
+  var wd=P.openPos.filter(function(x){return x.c.slWidened;}).length;pen(Math.min(16,8*wd),'widened stops');
   var sc=P.sectorAssigned?P.sectors.filter(function(s){return s.name!=='Unassigned'&&s.pct>S.maxSector;}).length:0;pen(Math.min(12,6*sc),'sector concentration');
-  var ns=P.open.filter(function(x){return ok(x.c.distSL)&&x.c.distSL>0&&x.c.distSL<S.nearSL;}).length;pen(Math.min(9,3*ns),'near stop');
+  var ns=P.openPos.filter(function(x){return ok(x.c.distSL)&&x.c.distSL>0&&x.c.distSL<S.nearSL;}).length;pen(Math.min(9,3*ns),'near stop');
   var score=Math.max(0,100-p);
   var label=score>=80?'Healthy':score>=60?'Moderate':score>=40?'Elevated':'High Risk';
   var cls=score>=80?'ok':score>=60?'mid':'bad';
@@ -770,14 +918,6 @@ function buildSuggestions(P,plan){
       add('critical',sym+': no stop-loss','The entire position value '+fmtINR(c.value)+' ('+pct(c.posPct)+' of capital) is unprotected.','<b>Set a stop now.</b> A stop at \u2248 '+fmtPx(pi?pi.sl1:null)+' keeps the loss within '+S.maxRiskPerTrade+'% of capital.',sym);}
     if(breached)add('critical',sym+': price at/below stop-loss','CMP '+fmtPx(cmp)+' vs stop '+fmtPx(c.esl)+'. Loss if exited now: '+fmtSigned(c.pnl)+'.','<b>Exit as planned.</b> Never lower a stop to avoid taking the loss.',sym);
     if(c.slWidened)add('critical',sym+': stop-loss was widened','Trailing SL '+fmtPx(num(t.tsl))+' is below initial SL '+fmtPx(isl)+'. Stops should only move in your favour.','<b>Restore the stop</b> to at least '+fmtPx(isl)+'.',sym);
-    if(cap&&!breached&&!c.noSL&&c.capAtRisk/cap*100>S.maxRiskPerTrade){
-      var allowed=allowedQty(t,c,c.esl,cap*S.maxRiskPerTrade/100,qty);
-      add('warning',sym+': risk per trade above '+S.maxRiskPerTrade+'%','Loss if SL hit: '+fmtINR(c.capAtRisk)+' ('+pct(c.capAtRiskCap)+' of capital) vs limit '+fmtINR(cap*S.maxRiskPerTrade/100)+'.','<b>Reduce to '+allowed+' shares</b> (sell '+(qty-allowed)+') or tighten the stop.',sym);
-    }
-    if(cap&&c.posPct>S.maxPosition){
-      var trim=Math.ceil((c.value-cap*S.maxPosition/100)/cmp);
-      add('warning',sym+': position too large ('+pct(c.posPct,1)+' of capital)','Limit is '+S.maxPosition+'%. A single gap-down here would hit the whole account hard.','<b>Trim \u2248 '+trim+' shares</b> (\u2248 '+fmtINR(trim*cmp,0)+') to get back to '+S.maxPosition+'%. Open risk falls by '+fmtINR(trim*c.openRiskPS)+' and free cash rises by \u2248 '+fmtINR(trim*cmp,0)+'.',sym);
-    }
     if(!breached&&!c.noSL&&ok(c.giveback)&&c.giveback>=S.givebackAlert){
       var tc=trailCand(c,t,S),n=tc.n;
       if(tc.ok)add('warning',sym+': stop gives back '+pct(c.giveback,0)+' of open profit','Unrealised '+fmtSigned(c.pnl)+', but a stop-out returns only '+fmtSigned(c.lockedPnl)+'.','<b>Trail SL to \u2248 '+fmtPx(n)+'</b> ('+pct(tc.dist,1)+' below CMP) to lock '+S.trailLock+'% of the gain ('+fmtSigned(lockAt(t,c,n,qty))+(inc?' after charges':'')+'). Open risk drops from '+fmtINR(c.openRisk)+' to '+fmtINR(Math.max(c.pnl-lockAt(t,c,n,qty),0))+'.',sym);
@@ -793,25 +933,37 @@ function buildSuggestions(P,plan){
       add('warning',sym+': only '+pct(c.distSL)+' above stop-loss','A normal daily move could trigger the stop ('+fmtINR(c.openRisk)+' at stake).','<b>Let the stop work.</b> Do not lower it. Decide in advance whether to exit early if the setup weakens.',sym);
     if(!breached&&ok(c.r)&&c.r<=-0.5)
       add('info',sym+': '+pct(-c.r*100,0)+' of planned risk already used','Down '+fmtSigned(c.pnl)+' ('+fmtR(c.r)+').','Review the setup. If the reason for entry is no longer valid, an early exit saves the remaining '+fmtINR(c.openRisk)+'.',sym);
-    if(c.targetHit)add('good',sym+': target reached','CMP '+fmtPx(cmp)+' \u2265 target '+fmtPx(num(t.target))+'.','<b>Book partial profits</b> and/or trail the stop tightly under recent swing lows.',sym);
-    else if(ok(c.rr)&&c.rr<1)add('info',sym+': remaining reward:risk only '+c.rr.toFixed(2)+' : 1','Distance to target is smaller than distance to stop.','Tighten the stop or reassess the target. Holding is no longer favourable on R:R.',sym);
     if(isl===null&&!c.noSL)add('info',sym+': initial SL missing','R-multiple, planned R:R and position-sizing checks cannot be computed.','Enter the original stop in <b>Initial SL</b> in the Tracker.',sym);
   });
+  P.openPos.forEach(function(a){
+    var t=a.t,c=a.c,sym=esc(plainSym(t)),cmp=num(t.cmp),lots=a.lots,multi=lots.length>1,breached=c.status==='SL Breached';
+    if(cap&&!breached&&!c.noSL&&c.capAtRisk/cap*100>S.maxRiskPerTrade){
+      if(!multi){var x=lots[0],q1=num(x.t.qty),allowed=allowedQty(x.t,x.c,x.c.esl,cap*S.maxRiskPerTrade/100,q1);
+        add('warning',sym+': risk per trade above '+S.maxRiskPerTrade+'%','Loss if SL hit: '+fmtINR(c.capAtRisk)+' ('+pct(c.capAtRiskCap)+' of capital) vs limit '+fmtINR(cap*S.maxRiskPerTrade/100)+'.','<b>Reduce to '+allowed+' shares</b> (sell '+(q1-allowed)+') or tighten the stop.',sym);}
+      else add('warning',sym+': position risk above '+S.maxRiskPerTrade+'%','If all '+lots.length+' tranche stops are hit you lose '+fmtINR(c.capAtRisk)+' ('+pct(c.capAtRiskCap)+' of capital) vs limit '+fmtINR(cap*S.maxRiskPerTrade/100)+'.','<b>Raise the stops of the weakest tranches</b> or sell part of the tranche whose stop protects least. The Risk-reduction plan shows exact quantities per tranche.',sym);
+    }
+    if(cap&&c.posPct>S.maxPosition){
+      var trim=Math.ceil((c.value-cap*S.maxPosition/100)/cmp);
+      add('warning',sym+': position too large ('+pct(c.posPct,1)+' of capital)','Limit is '+S.maxPosition+'%'+(multi?' (all '+lots.length+' tranches combined)':'')+'. A single gap-down here would hit the whole account hard.','<b>Trim \u2248 '+trim+' shares</b> (\u2248 '+fmtINR(trim*cmp,0)+')'+(multi?', starting with the tranche whose stop protects least,':'')+' to get back to '+S.maxPosition+'%. Open risk falls by \u2248 '+fmtINR(trim*c.openRiskPS)+' and free cash rises by \u2248 '+fmtINR(trim*cmp,0)+'.',sym);
+    }
+    if(c.targetHit)add('good',sym+': target reached','CMP '+fmtPx(cmp)+' \u2265 target '+fmtPx(num(t.target))+'.','<b>Book partial profits</b> (sell part of a tranche) and/or trail the stops tightly under recent swing lows.',sym);
+    else if(ok(c.rr)&&c.rr<1)add('info',sym+': remaining reward:risk only '+c.rr.toFixed(2)+' : 1','Distance to target is smaller than distance to the '+(multi?'average ':'')+'stop.','Tighten the stop or reassess the target. Holding is no longer favourable on R:R.',sym);
+  });
   // portfolio-level
-  if(cap&&P.open.length){
-    var top=P.open.slice().sort(function(a,b){return b.c.openRisk-a.c.openRisk;}).slice(0,3).map(function(x){return esc(symOf(x.t))+' '+fmtINR(x.c.openRisk,0)+' ('+pct(P.openRisk?x.c.openRisk/P.openRisk*100:0,0)+')';}).join(', ');
+  if(cap&&P.nPos){
+    var top=P.openPos.slice().sort(function(a,b){return b.c.openRisk-a.c.openRisk;}).slice(0,3).map(function(x){return esc(symOf(x.t))+' '+fmtINR(x.c.openRisk,0)+' ('+pct(P.openRisk?x.c.openRisk/P.openRisk*100:0,0)+')';}).join(', ');
     if(P.heat>S.maxHeat)add('critical','Portfolio heat '+pct(P.heat)+' exceeds '+S.maxHeat+'% limit','Open risk '+fmtINR(P.openRisk)+'. Biggest contributors: '+top+'.','<b>Tighten trailing stops or trim</b> the top contributors until heat is under '+S.maxHeat+'% (\u2264 '+fmtINR(cap*S.maxHeat/100,0)+'). Applying the Action Plan brings heat to '+pct(plan.after.heat)+'.');
     else if(P.heat>0.8*S.maxHeat)add('warning','Portfolio heat '+pct(P.heat)+' is close to the '+S.maxHeat+'% limit','Open risk '+fmtINR(P.openRisk)+'. Biggest contributors: '+top+'.','Avoid new positions until stops are trailed. The Action Plan brings heat to <b>'+pct(plan.after.heat)+'</b>.');
     if(P.capAtRiskPct>S.maxHeat)add('critical','Capital at risk '+pct(P.capAtRiskPct)+' exceeds '+S.maxHeat+'%','If every stop is hit you lose '+fmtINR(P.capAtRisk)+' of original capital on losing positions.','Reduce position sizes or raise stops on the \u201cAt Risk\u201d positions.');
     if(P.cash<0)add((-P.cash>cap*0.01)?'critical':'warning','Over-deployed by '+fmtINR(-P.cash),'Invested '+fmtINR(P.invested)+' exceeds available capital. This may be using broker margin.','Free up at least '+fmtINR(-P.cash+cap*S.minCash/100,0)+' to restore a '+S.minCash+'% cash buffer.');
     else if(P.cashPct<S.minCash)add('warning','Cash buffer '+pct(P.cashPct)+' is below '+S.minCash+'%','Free cash '+fmtINR(P.cash)+'. Low cash leaves no room for new setups or averaging discipline.','Raise \u2248 '+fmtINR(cap*S.minCash/100-P.cash,0)+' via partial profit-booking on extended winners or trimming oversized positions.');
     if(P.sectorAssigned)P.sectors.forEach(function(s){if(s.name!=='Unassigned'&&s.pct>S.maxSector)add('warning','Sector concentration: '+esc(s.name)+' '+pct(s.pct,1),'Limit is '+S.maxSector+'% of capital. Correlated positions tend to hit stops together.','Trim the weakest name in '+esc(s.name)+' or avoid adding more until exposure falls.');});
-    else if(P.open.length>=3)add('info','Add sectors to unlock correlation analysis','Sector exposure helps spot hidden concentration (e.g. several stocks from the same industry).','Fill the <b>Sector</b> column in the Tracker.');
+    else if(P.nPos>=3)add('info','Add sectors to unlock correlation analysis','Sector exposure helps spot hidden concentration (e.g. several stocks from the same industry).','Fill the <b>Sector</b> column in the Tracker.');
     var nod=P.open.filter(function(x){return !x.t.date;}).length;
     if(nod)add('info',nod+' open trade'+(nod>1?'s':'')+' without a trade date','Holding period and time-based analytics need it.','Fill <b>Trade Date</b> in the Tracker.');
   }
   if(S.includeCharges&&P.chargesTotal>0&&P.grossAll>0){var cr=P.chargesTotal/P.grossAll*100;
-    add(cr>15?'warning':'info','Charges & taxes \u2248 '+fmtINR(P.chargesTotal)+' ('+pct(cr,1)+' of gross profit)','Buy-side paid '+fmtINR(P.buyChgOpen+sum(P.closed,function(x){return x.c.buyChg;}))+' + sell-side '+fmtINR(P.sellChgOpen+sum(P.closed,function(x){return x.c.sellChg;}))+' (open positions estimated at CMP). STT is the biggest component.',cr>15?'Trade less often and hold winners longer; costs are eating a large share of profits.':'Costs are reasonable. Keep holding periods and turnover in check.');}
+    add(cr>15?'warning':'info','Charges & taxes \u2248 '+fmtINR(P.chargesTotal)+' ('+pct(cr,1)+' of gross profit)','Buy-side paid '+fmtINR(P.buyChgOpen+sum(P.closedLots,function(x){return x.c.buyChg;}))+' + sell-side '+fmtINR(P.sellChgOpen+sum(P.closedLots,function(x){return x.c.sellChg;}))+' (open positions estimated at CMP). STT is the biggest component.',cr>15?'Trade less often and hold winners longer; costs are eating a large share of profits.':'Costs are reasonable. Keep holding periods and turnover in check.');}
   var pf=P.perf;
   if(pf.n>=5){
     if(pf.pf!==null&&pf.pf<1)add('critical','Negative expectancy: profit factor '+pf.pf.toFixed(2),'Over '+pf.n+' closed trades you lose more than you make (expectancy '+fmtSigned(pf.expectancy)+' per trade).','Reduce position size until the edge recovers. Review losing setups in the Notes column.');
@@ -819,7 +971,7 @@ function buildSuggestions(P,plan){
     else if(pf.pf!==null&&pf.pf>=1.5)add('good','Healthy edge: profit factor '+(isFinite(pf.pf)?pf.pf.toFixed(2):'\u221e'),'Win rate '+pct(pf.winRate,1)+', expectancy '+fmtSigned(pf.expectancy)+' per trade.','Keep risk per trade consistent. Scale up only gradually.');
     if(pf.maxLossStreak>=4)add('warning',pf.maxLossStreak+' consecutive losses recorded','Losing streaks are where account damage and emotional trading happen.','Consider halving size after 3 straight losses until a winner is booked.');
   }
-  if(P.open.length&&!out.some(function(s){return s.level==='critical'||s.level==='warning';}))
+  if(P.nPos&&!out.some(function(s){return s.level==='critical'||s.level==='warning';}))
     add('good','Portfolio is within all risk rules','Heat '+pct(P.heat)+', capital at risk '+pct(P.capAtRiskPct)+', cash '+pct(P.cashPct)+'.','Keep trailing stops as positions move in your favour.');
   var order={critical:0,warning:1,info:2,good:3};
   out.sort(function(a,b){return order[a.level]-order[b.level];});
@@ -829,7 +981,7 @@ function buildSuggestions(P,plan){
 function compliance(P,plan){
   var S=P.S,cap=P.cap,rows=[];
   function st(pass,warn){return pass?'pass':(warn?'warn':'fail');}
-  var maxRisk=P.open.reduce(function(m,x){var v=cap?x.c.capAtRisk/cap*100:0;return v>m.v?{v:v,s:symOf(x.t)}:m;},{v:0,s:'\u2014'});
+  var maxRisk=P.openPos.reduce(function(m,x){var v=cap?x.c.capAtRisk/cap*100:0;return v>m.v?{v:v,s:symOf(x.t)}:m;},{v:0,s:'\u2014'});
   rows.push(['Max capital loss per trade','\u2264 '+S.maxRiskPerTrade+'%',pct(maxRisk.v)+' ('+esc(maxRisk.s)+')',st(maxRisk.v<=S.maxRiskPerTrade,maxRisk.v<=S.maxRiskPerTrade*1.5)]);
   rows.push(['Portfolio heat (open risk)','\u2264 '+S.maxHeat+'%',pct(P.heat),P.heat>S.maxHeat?'fail':(P.heat>0.8*S.maxHeat?'warn':'pass')]);
   rows.push(['Total capital at risk','\u2264 '+S.maxHeat+'%',pct(P.capAtRiskPct),st(P.capAtRiskPct<=S.maxHeat,false)]);
@@ -837,11 +989,11 @@ function compliance(P,plan){
   rows.push(['Largest position size','\u2264 '+S.maxPosition+'%',pct(lp)+(P.largest?' ('+esc(symOf(P.largest.t))+')':''),st(lp<=S.maxPosition,lp<=S.maxPosition*1.2)]);
   rows.push(['Free cash buffer','\u2265 '+S.minCash+'%',pct(P.cashPct),P.cash<0?'fail':st(P.cashPct>=S.minCash,true)]);
   if(P.sectorAssigned){var ms=P.sectors.filter(function(s){return s.name!=='Unassigned';})[0];rows.push(['Largest sector exposure','\u2264 '+S.maxSector+'%',pct(ms.pct)+' ('+esc(ms.name)+')',st(ms.pct<=S.maxSector,ms.pct<=S.maxSector*1.2)]);}
-  var nosl=P.open.filter(function(x){return x.c.noSL;}).length;
-  rows.push(['Every position has a stop-loss','100%',(P.open.length-nosl)+' / '+P.open.length,st(nosl===0,false)]);
-  var wd=P.open.filter(function(x){return x.c.slWidened;}).length;
+  var nosl=P.openPos.filter(function(x){return x.c.noSL;}).length;
+  rows.push(['Every position has a stop-loss','100%',(P.nPos-nosl)+' / '+P.nPos,st(nosl===0,false)]);
+  var wd=P.openPos.filter(function(x){return x.c.slWidened;}).length;
   rows.push(['Stops never widened','0 violations',String(wd),st(wd===0,false)]);
-  var br=P.open.filter(function(x){return x.c.status==='SL Breached';}).length;
+  var br=P.openPos.filter(function(x){return x.c.status==='SL Breached';}).length;
   rows.push(['No open trade below its stop','0',String(br),st(br===0,false)]);
   return rows;
 }
@@ -928,6 +1080,9 @@ var COLS=[
   IN('sector','Sector','text',120,'optional'),
   IN('setup','Setup','text',130,'e.g. Breakout'),
   IN('market','Market Condition','text',140,'e.g. Bull trend'),
+  IN('pid','Position ID','text',110,''),
+  IN('tr','Tranche','number',70,''),
+  IN('tnote','Tranche Note','text',140,''),
   IN('exitDate','Exit Date','date',140),
   IN('exitPrice','Exit Price','number',100,'if closed'),
   CC('status','Status',function(c){return {h:pill(c.status),v:c.status||''};},'Derived from SL vs Buy and CMP',true),
@@ -1038,7 +1193,7 @@ function exportCSV(){
 }
 function exportJSON(){download('trading_journal_backup_'+todayISO()+'.json',JSON.stringify(state,null,2),'application/json');toast('Backup downloaded');}
 function parseCSV(text){var rows=[],row=[],f='',q=false;for(var i=0;i<text.length;i++){var ch=text[i];if(q){if(ch==='"'){if(text[i+1]==='"'){f+='"';i++;}else q=false;}else f+=ch;}else{if(ch==='"')q=true;else if(ch===','){row.push(f);f='';}else if(ch==='\n'||ch==='\r'){if(ch==='\r'&&text[i+1]==='\n')i++;row.push(f);rows.push(row);row=[];f='';}else f+=ch;}}if(f!==''||row.length){row.push(f);rows.push(row);}return rows.filter(function(r){return r.some(function(x){return x.trim()!=='';});});}
-var CSV_MAP={'product':'product','exch':'exchange','exchange':'exchange','symbol':'symbol','stock':'symbol','scrip':'symbol','tradedate':'date','date':'date','entrydate':'date','qty':'qty','quantity':'qty','buyprice':'bp','bp':'bp','entry':'bp','entryprice':'bp','initialsl':'isl','isl':'isl','sl':'isl','stoploss':'isl','trailingsl':'tsl','tsl':'tsl','cmp':'cmp','ltp':'cmp','currentprice':'cmp','target':'target','sector':'sector','setup':'setup','market':'market','marketcondition':'market','condition':'market','marketphase':'market','trend':'market','regime':'market','strategy':'setup','exitdate':'exitDate','exitprice':'exitPrice','notes':'notes','noteslessons':'notes'};
+var CSV_MAP={'product':'product','exch':'exchange','exchange':'exchange','symbol':'symbol','stock':'symbol','scrip':'symbol','tradedate':'date','date':'date','entrydate':'date','qty':'qty','quantity':'qty','buyprice':'bp','bp':'bp','entry':'bp','entryprice':'bp','initialsl':'isl','isl':'isl','sl':'isl','stoploss':'isl','trailingsl':'tsl','tsl':'tsl','cmp':'cmp','ltp':'cmp','currentprice':'cmp','target':'target','sector':'sector','setup':'setup','market':'market','positionid':'pid','pid':'pid','tranche':'tr','trancheno':'tr','tranchenote':'tnote','marketcondition':'market','condition':'market','marketphase':'market','trend':'market','regime':'market','strategy':'setup','exitdate':'exitDate','exitprice':'exitPrice','notes':'notes','noteslessons':'notes'};
 function importCSV(text){
   var rows=parseCSV(text.replace(/^\ufeff/,''));if(rows.length<2)throw new Error('CSV has no data rows');
   var map=rows[0].map(function(h){return CSV_MAP[h.toLowerCase().replace(/[^a-z]/g,'')]||null;});
@@ -1046,7 +1201,7 @@ function importCSV(text){
   var added=0;rows.slice(1).forEach(function(r){var t=blankTrade();map.forEach(function(k,i){if(k&&r[i]!==undefined)t[k]=String(r[i]).trim();});['qty','bp','isl','tsl','cmp','target','exitPrice'].forEach(function(k){t[k]=String(t[k]).replace(/[\u20b9,\s]/g,'');});
     ['date','exitDate'].forEach(function(k){var v=t[k];var m=/^(\d{1,2})[\/\-.](\d{1,2})[\/\-.](\d{4})$/.exec(v);if(m)t[k]=m[3]+'-'+('0'+m[2]).slice(-2)+'-'+('0'+m[1]).slice(-2);});
     t.product=/mis|intra/i.test(t.product)?'MIS':'CNC';t.exchange=/bse/i.test(t.exchange)?'BSE':'NSE';
-    t.symbol=t.symbol.toUpperCase();if(t.symbol){state.trades.push(t);added++;}});
+    t.symbol=t.symbol.toUpperCase();if(!t.pid)t.pid=t.id;if(!t.tr)t.tr='1';if(t.symbol){state.trades.push(t);added++;}});
   return added;
 }
 
@@ -1109,8 +1264,8 @@ function anStats(key,closed,open,S){
 function anGroups(dim,P){
   P=P||portfolio();var S=P.S,map={};
   function g(k){return map[k]||(map[k]={c:[],o:[]});}
-  P.closed.forEach(function(x){g(anKey(dim,x,S)).c.push(x);});
-  if(dim!=='month')P.open.forEach(function(x){g(anKey(dim,x,S)).o.push(x);});
+  (dim==='month'?P.closedLots:P.closed).forEach(function(x){g(anKey(dim,x,S)).c.push(x);});
+  if(dim!=='month')P.openPos.forEach(function(x){g(anKey(dim,x,S)).o.push(x);});
   var arr=Object.keys(map).map(function(k){return anStats(k,map[k].c,map[k].o,S);});
   var ord=AN_ORDER[dim];
   if(dim==='month')arr.sort(function(a,b){return a.key<b.key?-1:a.key>b.key?1:0;});
@@ -1135,7 +1290,7 @@ function anMatrix(P){
   return {rows:R,cols:C,cells:list,rowTot:rowTot,colTot:colTot,get:function(r,c){return idx[r+SEP+c]||null;}};
 }
 function anDiscipline(P){
-  var S=P.S,all=P.closed.concat(P.open).filter(function(x){return x.c.valid;}),n=all.length;
+  var S=P.S,all=P.closed.concat(P.openPos).filter(function(x){return x.c.valid;}),n=all.length;
   function share(f){var k=all.filter(f).length;return {k:k,n:n,p:n?k/n*100:null};}
   var r={n:n,
     sl:share(function(x){return x.c.rps!==null;}),
@@ -1182,13 +1337,13 @@ function anInsights(P){
   if(cs>=3)add('critical','Losing streak: '+cs+' in a row','Consider halving position size until you record a win, and review the notes of these trades.');
   var ms=anGroups('month',P).filter(function(g){return g.n>=1&&g.key!=='Unknown';});
   if(ms.length>=2){var bm=ms.reduce(function(a,b){return b.net>a.net?b:a;}),wm=ms.reduce(function(a,b){return b.net<a.net?b:a;});add('info','Best month: '+monthLabel(bm.key)+' ('+fmtSigned(bm.net,0)+')','Worst month: '+monthLabel(wm.key)+' ('+fmtSigned(wm.net,0)+'). '+ms.filter(function(g){return g.net>0;}).length+' of '+ms.length+' months were profitable.');}
-  var all=P.closed.concat(P.open),untag=all.filter(function(x){return !String(x.t.setup||'').trim()||!String(x.t.market||'').trim()||!String(x.t.sector||'').trim();}).length;
+  var all=P.closed.concat(P.openPos),untag=all.filter(function(x){return !String(x.t.setup||'').trim()||!String(x.t.market||'').trim()||!String(x.t.sector||'').trim();}).length;
   if(untag)add('info',untag+' trade'+(untag===1?' is':'s are')+' missing tags','Fill in Sector, Setup and Market Condition so every trade counts in the analysis.');
   return out;
 }
 function sectorAlloc(P){
   var S=P.S,map={};
-  P.open.forEach(function(x){var k=String(x.t.sector||'').trim()||'Unassigned';var m=map[k]||(map[k]={name:k,n:0,value:0,invested:0,unreal:0,openRisk:0,syms:[]});m.n++;m.value+=x.c.value;m.invested+=x.c.invested;m.unreal+=x.c.pnl;m.openRisk+=x.c.openRisk;if(m.syms.indexOf(symOf(x.t))<0)m.syms.push(symOf(x.t));});
+  P.openPos.forEach(function(x){var k=String(x.t.sector||'').trim()||'Unassigned';var m=map[k]||(map[k]={name:k,n:0,value:0,invested:0,unreal:0,openRisk:0,syms:[]});m.n++;m.value+=x.c.value;m.invested+=x.c.invested;m.unreal+=x.c.pnl;m.openRisk+=x.c.openRisk;if(m.syms.indexOf(symOf(x.t))<0)m.syms.push(symOf(x.t));});
   var total=P.value+Math.max(P.cash,0),arr=Object.keys(map).map(function(k){return map[k];});
   arr.forEach(function(m){m.pctPort=total?m.value/total*100:0;m.pctCap=P.cap?m.value/P.cap*100:0;m.pctInv=P.value?m.value/P.value*100:0;m.status=m.name==='Unassigned'?'na':(m.pctCap>S.maxSector?'over':(m.pctCap>0.8*S.maxSector?'near':'ok'));});
   arr.sort(function(a,b){return b.value-a.value;});
@@ -1235,17 +1390,17 @@ function anMonthRows(P){var gs=anGroups('month',P).filter(function(g){return g.k
 /* ---------- PC dashboard section ---------- */
 function anDashPC(P){
   var S=P.S,h='';
-  if(P.open.length){
+  if(P.nPos){
     var SA=sectorAlloc(P);
     h+='<div class="dash-head section-gap"><div><h2>Sector Allocation</h2><p class="muted">How your open positions are spread across sectors \u00b7 limit '+S.maxSector+'% of capital per sector</p></div></div>';
-    h+='<div class="grid g-32 section-gap"><div class="card"><div class="card-h"><h3>&#127981; Sector Allocation</h3><span class="muted">'+SA.rows.length+' sector'+(SA.rows.length===1?'':'s')+' \u00b7 '+P.open.length+' positions</span></div><div class="scroll-x"><table class="tbl"><thead><tr><th>Sector</th><th class="r">Stocks</th><th class="r">Market Value</th><th class="r">% of Portfolio</th><th class="r">% of Capital</th><th class="r">% of Invested</th><th class="r">Unrealised</th><th class="r">Open Risk</th><th>Status</th></tr></thead><tbody>'+
+    h+='<div class="grid g-32 section-gap"><div class="card"><div class="card-h"><h3>&#127981; Sector Allocation</h3><span class="muted">'+SA.rows.length+' sector'+(SA.rows.length===1?'':'s')+' \u00b7 '+P.nPos+' positions</span></div><div class="scroll-x"><table class="tbl"><thead><tr><th>Sector</th><th class="r">Stocks</th><th class="r">Market Value</th><th class="r">% of Portfolio</th><th class="r">% of Capital</th><th class="r">% of Invested</th><th class="r">Unrealised</th><th class="r">Open Risk</th><th>Status</th></tr></thead><tbody>'+
       SA.rows.map(function(m){return '<tr><td><b>'+esc(m.name)+'</b><div class="muted" style="font-size:11.5px">'+esc(m.syms.join(', '))+'</div></td><td class="r">'+m.n+'</td><td class="r">'+fmtINR(m.value,0)+'</td><td class="r"><b>'+pct(m.pctPort,1)+'</b></td><td class="r">'+pct(m.pctCap,1)+'</td><td class="r">'+pct(m.pctInv,1)+'</td><td class="r '+tone(m.unreal)+'">'+fmtSigned(m.unreal,0)+'</td><td class="r amber">'+fmtINR(m.openRisk,0)+'</td><td>'+secStatusPill(m.status,S)+'</td></tr>';}).join('')+
       (SA.cash>0?'<tr><td><b>Free Cash</b></td><td class="r">\u2014</td><td class="r">'+fmtINR(SA.cash,0)+'</td><td class="r"><b>'+pct(SA.total?SA.cash/SA.total*100:0,1)+'</b></td><td class="r">'+pct(P.cap?SA.cash/P.cap*100:0,1)+'</td><td class="r">\u2014</td><td></td><td></td><td></td></tr>':'')+
       '</tbody></table></div>'+(SA.rows.some(function(m){return m.name==='Unassigned';})?'<p class="hint">Some positions have no Sector. Fill the Sector column in the Trade Tracker for an accurate split.</p>':'')+'</div>'+
       '<div class="card"><div class="card-h"><h3>&#9684; Sector Mix</h3><span class="muted">Market value + free cash</span></div>'+sectorDonut(SA)+'</div></div>';
   }
   var dim=ui.anDim,gs=anSorted(anGroups(dim,P)),lbl=anDimLabel(dim),tot=anStats('All trades',P.closed,dim==='month'?[]:P.open,S);
-  h+='<div class="dash-head section-gap"><div><h2>Performance Analytics</h2><p class="muted">Closed trades grouped by Sector, Setup, Market Condition and more \u00b7 open positions shown separately \u00b7 '+P.closed.length+' closed \u00b7 '+P.open.length+' open</p></div></div>';
+  h+='<div class="dash-head section-gap"><div><h2>Performance Analytics</h2><p class="muted">Closed trades grouped by Sector, Setup, Market Condition and more \u00b7 open positions shown separately \u00b7 '+P.closed.length+' closed \u00b7 '+P.nPos+' open</p></div></div>';
   var cols=[['key','Group'],['n','Closed'],['winRate','Win %'],['net','Net P&L'],['avg','Avg / Trade'],['pf','Profit Factor'],['payoff','Payoff'],['avgR','Avg R'],['avgHold','Avg Hold'],['ret','Return %'],['charges','Charges'],['nOpen','Open'],['openRisk','Open Risk'],['unreal','Unrealised'],['conf','Confidence']];
   function cellsOf(g,isTot){return '<td><b>'+esc(anKeyLabel(dim,g.key))+'</b></td><td class="r">'+g.n+(g.n?' <span class="muted">('+g.wins+'W/'+g.losses+'L)</span>':'')+'</td><td class="r">'+pct(g.winRate,0)+'</td><td class="r '+tone(g.net)+'"><b>'+(g.n?fmtSigned(g.net,0):'\u2014')+'</b></td><td class="r '+tone(g.avg)+'">'+fmtSigned(g.avg,0)+'</td><td class="r">'+fmtPF(g.pf)+'</td><td class="r">'+(ok(g.payoff)?g.payoff.toFixed(2):'\u2014')+'</td><td class="r '+tone(g.avgR)+'">'+fmtR(g.avgR)+'</td><td class="r">'+(ok(g.avgHold)?g.avgHold.toFixed(1)+'d':'\u2014')+'</td><td class="r '+tone(g.ret)+'">'+spct(g.ret)+'</td><td class="r">'+(g.n?fmtINR(g.charges,0):'\u2014')+'</td><td class="r">'+(g.nOpen||'\u2014')+'</td><td class="r amber">'+(g.nOpen?fmtINR(g.openRisk,0):'\u2014')+'</td><td class="r '+tone(g.unreal)+'">'+(g.nOpen?fmtSigned(g.unreal,0):'\u2014')+'</td><td>'+(isTot?'':confPill(g.conf))+'</td>';}
   h+='<div class="card"><div class="card-h"><h3>&#128200; Performance by '+lbl+'</h3><span class="muted">Click a column to sort \u00b7 confidence = sample size</span></div>'+anChips('filters')+
@@ -1262,7 +1417,7 @@ function anDashPC(P){
 }
 /* ---------- Mobile pieces ---------- */
 function sectorCardMobile(P){
-  if(!P.open.length)return '';var S=P.S,SA=sectorAlloc(P);
+  if(!P.nPos)return '';var S=P.S,SA=sectorAlloc(P);
   return '<div class="card"><div class="card-h"><h3>&#127981; Sector Allocation</h3><span class="muted" style="font-size:12px">limit '+S.maxSector+'% of capital</span></div>'+sectorDonut(SA)+
     SA.rows.map(function(m){return '<div class="mrow"><div><b>'+esc(m.name)+'</b> '+secStatusPill(m.status,S)+'<small>'+m.n+' stock'+(m.n>1?'s':'')+' \u00b7 '+esc(m.syms.join(', '))+'</small></div><div class="r"><b>'+pct(m.pctPort,1)+'</b><small>'+pct(m.pctCap,1)+' of capital \u00b7 '+fmtCompact(m.value)+'</small></div></div>';}).join('')+
     (SA.cash>0?'<div class="mrow"><div><b>Free Cash</b></div><div class="r"><b>'+pct(SA.total?SA.cash/SA.total*100:0,1)+'</b><small>'+fmtINR(SA.cash,0)+'</small></div></div>':'')+
@@ -1308,6 +1463,7 @@ function qaNorm(q){
 }
 function qaSymList(){var m={};state.trades.forEach(function(t){var s=symU(t);if(s)m[s]=1;});return Object.keys(m);}
 function qaFindSyms(s0){
+  QA_STOPSET.tranche=QA_STOPSET.tranches=QA_STOPSET.lot=QA_STOPSET.lots=1;
   var syms=qaSymList(),toks=(s0.toUpperCase().match(/[A-Z0-9][A-Z0-9&\-]*/g)||[]).filter(function(t){return !/^\d+(\.\d+)?$/.test(t);}),found=[],fuzzy=[],unknown=[];
   toks.forEach(function(tk){if(syms.indexOf(tk)>-1&&found.indexOf(tk)<0)found.push(tk);});
   toks.forEach(function(tk){
@@ -1371,7 +1527,7 @@ function qaAdvNote(){return qaNote('&#128591; I can\u2019t tell you whether to b
 function qaErr(msg,chips){return qaWrap(qaH('&#9888;&#65039;','I need a little more detail')+'<p>'+msg+'</p>',chips);}
 function qaTbl(head,rows,rightFrom){rightFrom=rightFrom===undefined?1:rightFrom;return '<div class="qa-scroll"><table class="qa-tbl"><thead><tr>'+head.map(function(h,i){return '<th'+(i>=rightFrom?' class="r"':'')+'>'+h+'</th>';}).join('')+'</tr></thead><tbody>'+rows.map(function(r){return '<tr>'+r.map(function(c,i){return '<td'+(i>=rightFrom?' class="r"':'')+'>'+c+'</td>';}).join('')+'</tr>';}).join('')+'</tbody></table></div>';}
 /* ---- simulation ---- */
-function qaSnap(P){var RS=riskScore(P),comp=compliance(P,actionPlan(P));return {heat:P.heat,openRisk:P.openRisk,capAtRisk:P.capAtRisk,cash:P.cash,cashPct:P.cashPct,worst:P.worst,worstPct:P.worstPct,equity:P.equity,realised:P.realised,unreal:P.unreal,locked:P.locked,deployed:P.deployed,n:P.open.length,largest:P.largest?symOf(P.largest.t):'\u2014',largestPct:P.largest?P.largest.c.posPct:0,score:RS.score,label:RS.label,fails:comp.filter(function(r){return r[3]==='fail';}).length,warns:comp.filter(function(r){return r[3]==='warn';}).length,comp:comp};}
+function qaSnap(P){var RS=riskScore(P),comp=compliance(P,actionPlan(P));return {heat:P.heat,openRisk:P.openRisk,capAtRisk:P.capAtRisk,cash:P.cash,cashPct:P.cashPct,worst:P.worst,worstPct:P.worstPct,equity:P.equity,realised:P.realised,unreal:P.unreal,locked:P.locked,deployed:P.deployed,n:P.nPos,largest:P.largest?symOf(P.largest.t):'\u2014',largestPct:P.largest?P.largest.c.posPct:0,score:RS.score,label:RS.label,fails:comp.filter(function(r){return r[3]==='fail';}).length,warns:comp.filter(function(r){return r[3]==='warn';}).length,comp:comp};}
 function qaSim(mut){var orig=state.trades,clone=JSON.parse(JSON.stringify(orig));mut(clone);state.trades=clone;try{var P=portfolio();return {P:P,snap:qaSnap(P)};}finally{state.trades=orig;}}
 function qaRuleTxt(a){return (a.fails?a.fails+' breach'+(a.fails>1?'es':''):'no breach')+(a.warns?' \u00b7 '+a.warns+' watch':'');}
 function qaBA(a,b){
@@ -1409,6 +1565,7 @@ function qaClosedList(list){return qaTbl(['Exit','Trade','Net P&amp;L','R'],list
 
 /* ---- trade-level what-ifs ---- */
 function qaSell(sym,R,P,s){
+  var trq=QA_TR;if(trq!==null){var rf=R.open.filter(function(x){return trNo(x.t)===trq;});if(!rf.length)return qaErr(esc(sym)+' has no open tranche T'+trq+'.',[sym+' details']);R={open:rf,closed:R.closed};}
   var S=P.S,rows=R.open,tot=rows.reduce(function(a,x){return a+num(x.t.qty);},0),t0=rows[0].t,c0=rows[0].c,cmp=num(t0.cmp),notes='';
   var px=qaPrice(s,t0,c0);
   if(!px){px={v:cmp,src:'cmp'};notes+=qaNote('No price given, so I used the CMP in your journal ('+fmtPx(cmp)+'). You can ask e.g. \u201cSell '+sym+' at '+Math.round(cmp*1.05)+'\u201d.','info');}
@@ -1417,13 +1574,14 @@ function qaSell(sym,R,P,s){
   if(q>tot){notes+=qaNote('You hold only '+nf0.format(tot)+' shares of '+esc(sym)+', so I used '+nf0.format(tot)+'.','warn');q=tot;}
   if(!(q>0))return qaErr('Quantity must be at least 1.');
   var today=todayISO(),pxv=round2(px.v),pxs=String(pxv);
-  function mut(tr){var left=q;qaOpenOf(tr,sym).forEach(function(t){if(left<=0)return;var tq=num(t.qty),k=Math.min(tq,left);left-=k;if(k===tq){t.exitPrice=pxs;t.exitDate=today;}else{var cp=JSON.parse(JSON.stringify(t));cp.id=uid();cp.qty=String(k);cp.exitPrice=pxs;cp.exitDate=today;cp.notes=((t.notes||'')+' [partial exit]').trim();t.qty=String(tq-k);tr.push(cp);}});}
-  var pieces=[],left=q;rows.forEach(function(x){if(left<=0)return;var k=Math.min(num(x.t.qty),left);left-=k;pieces.push({t:x.t,c:x.c,k:k});});
-  function at(pf){var r={gross:0,buy:0,sell:0,net:0,pnl:0,inv:0,risk:0,riskOk:true};pieces.forEach(function(p){var c=calc(Object.assign({},p.t,{qty:String(p.k),exitPrice:String(pf(p)),exitDate:today}));r.gross+=c.grossPnl;r.buy+=c.buyChg;r.sell+=c.sellChg;r.net+=c.netPnl;r.pnl+=c.pnl;r.inv+=c.invested;if(c.initRisk)r.risk+=c.initRisk;else r.riskOk=false;});r.netPct=r.inv?r.net/r.inv*100:null;r.R=(r.riskOk&&r.risk)?r.pnl/r.risk:null;return r;}
+  function mut(tr){var left=q,list=[];qaOpenOf(tr,sym).filter(function(t){return trq===null||trNo(t)===trq;}).sort(function(a,b){return trNo(a)-trNo(b);}).forEach(function(t){if(left<=0)return;var k=Math.min(num(t.qty),left);left-=k;list.push({id:t.id,q:k});});sellLots(tr,list,pxs,today,'');}
+  var pieces=[],left=q;rows.slice().sort(function(a,b){return trNo(a.t)-trNo(b.t);}).forEach(function(x){if(left<=0)return;var k=Math.min(num(x.t.qty),left);left-=k;pieces.push({t:x.t,c:x.c,k:k});});
+  if(trq===null&&rows.length>1)notes+=qaNote('Sold oldest tranche first: '+pieces.map(function(p){return trLabel(p.t)+' \u00d7 '+nf0.format(p.k);}).join(', ')+'. Say \u201c'+sym+' T2\u201d to sell one tranche, or tap <b>\u21e3 Sell</b> on the trade card to choose exactly.','info');
+  function at(pf){var r={gross:0,buy:0,sell:0,net:0,pnl:0,inv:0,risk:0,riskOk:true};pieces.forEach(function(p,ix){var c=calc(Object.assign({},p.t,{qty:String(p.k),exitPrice:String(pf(p)),exitDate:today,noDP:ix?'1':''}));r.gross+=c.grossPnl;r.buy+=c.buyChg;r.sell+=c.sellChg;r.net+=c.netPnl;r.pnl+=c.pnl;r.inv+=c.invested;if(c.initRisk)r.risk+=c.initRisk;else r.riskOk=false;});r.netPct=r.inv?r.net/r.inv*100:null;r.R=(r.riskOk&&r.risk)?r.pnl/r.risk:null;return r;}
   var A=at(function(){return pxv;}),N=at(function(){return cmp;}),hasSL=pieces.every(function(p){return ok(p.c.esl);}),L=hasSL?at(function(p){return Math.min(p.c.esl,cmp);}):null;
   var b=qaSnap(P),sim=qaSim(mut),a=sim.snap,diff=cmp?(pxv-cmp)/cmp*100:0;
   var sub=px.src==='cmp'?'At the CMP in your journal':(Math.abs(diff)<0.005?'Same as CMP':spct(diff)+' vs CMP '+fmtPx(cmp)+(diff>0?' \u00b7 works as a limit / target order':' \u00b7 below the current price'));
-  var h=qaH('&#128176;','Sell '+esc(sym)+' \u00d7 '+nf0.format(q)+(q<tot?' of '+nf0.format(tot):'')+' @ '+fmtPx(pxv),sub)+notes;
+  var h=qaH('&#128176;','Sell '+esc(sym)+(trq!==null?' T'+trq:'')+' \u00d7 '+nf0.format(q)+(q<tot?' of '+nf0.format(tot):'')+' @ '+fmtPx(pxv),sub)+notes;
   h+=qaSec('Trade result')+qaKV([['Gross P&amp;L',fmtSigned(A.gross),tone(A.gross)],['Charges',fmtINR(A.buy+A.sell)+' <small>(buy '+fmtINR(A.buy)+' + sell '+fmtINR(A.sell)+')</small>','amber'],['Net realised P&amp;L','<b>'+fmtSigned(A.net)+'</b> ('+spct(A.netPct)+')',tone(A.net)],['R-multiple',A.R!==null?fmtR(A.R):'\u2014 <small>(no initial SL)</small>',A.R!==null?tone(A.R):''],['Holding period',ok(c0.days)?c0.days+' days':'\u2014',''],['Break-even price',fmtPx(c0.be),'']]);
   var cmpL=[];
   if(px.src!=='cmp'&&Math.abs(pxv-cmp)>0.004)cmpL.push('<li>vs selling now at CMP '+fmtPx(cmp)+': <b class="'+tone(A.net-N.net)+'">'+fmtSigned(A.net-N.net,0)+'</b></li>');
@@ -1438,6 +1596,7 @@ function qaSell(sym,R,P,s){
   return qaWrap(h,[q===tot?'Sell half '+sym+' at '+pxv:'Sell all '+sym+' at '+pxv,'What if '+sym+' falls 5%',tc.ok?'Trail '+sym+' SL to '+tc.n:null,sym+' details']);
 }
 function qaTrail(sym,R,P,s){
+  var trq=QA_TR,nAll=R.open.length;if(trq!==null){var rf=R.open.filter(function(x){return trNo(x.t)===trq;});if(!rf.length)return qaErr(esc(sym)+' has no open tranche T'+trq+'.',[sym+' details']);R={open:rf,closed:R.closed};}
   var S=P.S,rows=R.open,t0=rows[0].t,c0=rows[0].c,cmp=num(t0.cmp),v=null,how='',tc=trailCand(c0,t0,S);
   if(/\b(break[- ]?even|cost|be|entry|buy price)\b/.test(s)){v=Math.ceil(c0.be*100)/100;how='break-even incl. charges';}
   else{var m=s.match(/\b(?:sl|stop[\s-]?loss|stoploss|stop)\b[^\d]*?(\d+(?:\.\d+)?)(\s*%|\s*percent)?/)||s.match(/\bto\s*(\d+(?:\.\d+)?)(\s*%|\s*percent)?/);
@@ -1445,10 +1604,11 @@ function qaTrail(sym,R,P,s){
   if(v===null&&/\b(suggest|recommended|auto|ideal|where|rule)\b/.test(s)&&tc.ok){v=tc.n;how='your trailing rule (locks '+S.trailLock+'% of the gain)';}
   if(v===null)return qaWrap(qaH('&#127919;','Move the '+esc(sym)+' stop-loss')+'<p>Tell me the new stop price, e.g. \u201cTrail '+esc(sym)+' SL to '+(tc.ok?tc.n:round2(cmp*0.95))+'\u201d.</p>'+(tc.ok?qaNote('Your trailing rule suggests '+fmtPx(tc.n)+' (locks '+S.trailLock+'% of the gain).','info'):''),['Trail '+sym+' SL to '+(tc.ok?tc.n:round2(cmp*0.95)),'Trail '+sym+' SL to break even','Trail '+sym+' SL 5% below CMP']);
   v=round2(v);
-  function mut(tr){qaOpenOf(tr,sym).forEach(function(t){t.tsl=String(v);});}
+  function mut(tr){qaOpenOf(tr,sym).forEach(function(t){if(trq===null||trNo(t)===trq)t.tsl=String(v);});}
   var b=qaSnap(P),sim=qaSim(mut),a=sim.snap,nr=sim.P.open.filter(function(x){return symU(x.t)===sym;});
   var g0=qaAgg(rows),cN=nr.length?nr[0].c:null,g1=nr.length?qaAgg(nr):null;
-  var h=qaH('&#127919;','Set '+esc(sym)+' stop-loss to '+fmtPx(v),(how?how+' \u00b7 ':'')+'CMP '+fmtPx(cmp)+' \u00b7 current SL '+fmtPx(c0.esl));
+  var h=qaH('&#127919;','Set '+esc(sym)+(trq!==null?' T'+trq:'')+' stop-loss to '+fmtPx(v),(how?how+' \u00b7 ':'')+'CMP '+fmtPx(cmp)+' \u00b7 current SL '+fmtPx(c0.esl));
+  if(trq===null&&nAll>1)h+=qaNote('Applies to all '+nAll+' open tranches. Say \u201cTrail '+sym+' T2 SL to \u2026\u201d to move one tranche only.','info');
   if(v>=cmp)h+=qaNote('This stop is <b>at or above the CMP</b>: it would trigger right away (exit near '+fmtPx(cmp)+').','warn');
   if(num(t0.isl)!==null&&v<num(t0.isl))h+=qaNote('This is <b>below your initial SL '+fmtPx(num(t0.isl))+'</b>. Widening a stop breaks your risk plan.','bad');
   else if(ok(c0.esl)&&v<c0.esl)h+=qaNote('This <b>loosens</b> your stop (lower than the current '+fmtPx(c0.esl)+') and increases risk.','warn');
@@ -1531,9 +1691,9 @@ function qaAddMore(sym,R,P,s){
     var sz=qaSize(pv,sl,S.maxRiskPerTrade,c0.prod,c0.ex,P),g=qaAgg(R.open),room=Math.max(0,Math.floor((P.cap*S.maxPosition/100-g.value)/pv));q=Math.min(sz.q,room);
     sizeInfo=qaNote('Suggested add: <b>'+nf0.format(q)+' shares</b>, limited by '+(q===room&&room<sz.q?'the room left under your '+S.maxPosition+'% position limit':sz.by)+'.','info');
     if(q<=0)return qaWrap(qaH('&#10133;','No room to add more '+esc(sym))+'<p>'+(room<=0?'The position is already at or above your '+S.maxPosition+'% size limit.':'Your risk rule or free cash doesn\u2019t allow more shares at this stop.')+'</p>',[sym+' details','How much cash do I have']);}
-  var t=Object.assign(blankTrade(),{symbol:sym,date:todayISO(),product:t0.product,exchange:t0.exchange,qty:String(q),bp:String(round2(pv)),isl:ok(sl)?String(sl):'',cmp:String(cmp),target:t0.target||'',sector:t0.sector||'',setup:t0.setup||'',market:t0.market||'',notes:'Added via Ask'});
-  var h=qaNewTradeAnswer(t,P,qaH('&#10133;','Add '+nf0.format(q)+' '+esc(sym)+' @ '+fmtPx(pv),'Stop-loss for the new lot: '+fmtPx(sl)+' \u00b7 CMP '+fmtPx(cmp)),sizeInfo,true,R);
-  h+='<div class="qa-acts">'+qaAct('&#10003; Add this lot to journal',function(){state.trades.unshift(Object.assign({},t,{id:uid()}));},sym+' lot added')+'</div>'+qaDis();
+  var t=Object.assign(blankTrade(),{pid:pidOf(t0),tr:String(nextTr(pidOf(t0))),symbol:sym,date:todayISO(),product:t0.product,exchange:t0.exchange,qty:String(q),bp:String(round2(pv)),isl:ok(sl)?String(sl):'',cmp:String(cmp),target:t0.target||'',sector:t0.sector||'',setup:t0.setup||'',market:t0.market||'',notes:'Added via Ask'});
+  var h=qaNewTradeAnswer(t,P,qaH('&#10133;','Add '+nf0.format(q)+' '+esc(sym)+' @ '+fmtPx(pv),'New tranche T'+nextTr(pidOf(t0))+' \u00b7 its own stop-loss: '+fmtPx(sl)+' \u00b7 CMP '+fmtPx(cmp)),sizeInfo,true,R);
+  h+='<div class="qa-acts">'+qaAct('&#10003; Add this tranche to journal',function(){state.trades.unshift(Object.assign({},t,{id:uid()}));},sym+' lot added')+'</div>'+qaDis();
   return qaWrap(h,[sym+' details','What if market falls 5%']);
 }
 function qaNewBuy(sym,P,s,isSize){
@@ -1562,10 +1722,10 @@ function qaDetails(sym,R,P){
   var g=qaAgg(R.open),t0=R.open[0].t,c0=R.open[0].c,tc=trailCand(c0,t0,S);
   var h=qaH('&#128196;',esc(sym)+' '+pill(c0.status),nf0.format(g.qty)+' shares @ avg '+fmtPx(g.avgBp)+' \u00b7 CMP '+fmtPx(g.cmp)+(ok(c0.days)?' \u00b7 held '+c0.days+' days':''));
   h+=qaKV([['Net P&amp;L','<b>'+fmtSigned(g.pnl)+'</b> ('+spct(g.pnlPct)+')',tone(g.pnl)],['Market value',fmtINR(g.value,0)+' <small>'+pct(g.posPct,1)+' of capital</small>',g.posPct>S.maxPosition?'warn':''],['Effective SL',fmtPx(c0.esl)+(ok(c0.distSL)?' <small>'+pct(c0.distSL,1)+' below CMP</small>':''),ok(c0.distSL)&&c0.distSL<S.nearSL?'warn':''],['Open risk',fmtINR(g.openRisk,0)+' <small>'+pct(P.cap?g.openRisk/P.cap*100:null)+' of capital</small>','amber'],['P&amp;L if SL hit',fmtSigned(g.lockedPnl,0),tone(g.lockedPnl)],['R-multiple',fmtR(g.r)+(ok(c0.rLocked)?' <small>locked '+fmtR(c0.rLocked)+'</small>':''),tone(g.r)],['Break-even',fmtPx(g.be),''],['Charges',fmtINR(g.buyChg+g.sellChg)+' <small>buy + est. exit</small>','amber'],['Target',num(t0.target)!==null?fmtPx(num(t0.target))+(ok(c0.rr)?' <small>R:R now '+c0.rr.toFixed(2)+'</small>':''):'\u2014',''],['Tags',[t0.sector,t0.setup,t0.market].filter(function(x){return String(x||'').trim();}).map(esc).join(' \u00b7 ')||'<small>none yet</small>','']]);
-  if(R.open.length>1)h+=qaNote('Combined from '+R.open.length+' open entries.','info');
+  if(R.open.length>1)h+=qaSec('Tranches \u00b7 each with its own stop')+qaTbl(['Tranche','Qty @ buy','Stop','Risk','If SL hit'],R.open.map(function(x){return [trLabel(x.t)+(x.t.date?' <small>'+fmtDate(x.t.date)+'</small>':''),nf0.format(num(x.t.qty))+' @ '+fmtPx(num(x.t.bp)),x.c.noSL?'<b class="neg">none</b>':fmtPx(x.c.esl),fmtINR(x.c.openRisk,0),'<span class="'+tone(x.c.lockedPnl)+'">'+fmtSigned(x.c.lockedPnl,0)+'</span>'];}),1);
   if(c0.noSL)h+=qaNote('\u26d4 No stop-loss: the whole position is at risk.','bad');
   if(ok(c0.giveback)&&c0.giveback>=S.givebackAlert)h+=qaNote('A stop-out would give back '+pct(c0.giveback,0)+' of the open profit.','warn');
-  var plan=actionPlan(P).items.filter(function(i){return i.sym.toUpperCase()===sym&&i.acts.length;});
+  var plan=actionPlan(P).items.filter(function(i){return (i.base||i.sym).toUpperCase()===sym&&i.acts.length;});
   if(plan.length)h+=qaSec('Rule-based actions')+'<ul class="qa-list">'+plan.map(function(i){return i.acts.map(function(a){return '<li>'+esc(a)+'</li>';}).join('');}).join('')+'</ul>';
   if(R.closed.length)h+=qaSec('Closed history in '+esc(sym))+qaClosedList(R.closed);
   return qaWrap(h,['Sell '+sym+' at CMP','What if '+sym+' falls 5%',tc.ok?'Trail '+sym+' SL to '+tc.n:'Trail '+sym+' SL to break even','Break-even of '+sym,'Charges for '+sym]);
@@ -1614,7 +1774,7 @@ function qaCompare(syms,P){
 }
 /* ---- portfolio-level scenarios ---- */
 function qaMarketMove(P,mv,isIdx){
-  if(!P.open.length)return qaErr('There are no open positions to move.');
+  if(!P.nPos)return qaErr('There are no open positions to move.');
   var today=todayISO(),stops=[];
   function mut(tr){tr.forEach(function(t){if(num(t.exitPrice)!==null||!(num(t.qty)>0)||num(t.cmp)===null)return;var np=round2(num(t.cmp)*(1+mv/100)),e=num(t.tsl)!==null?num(t.tsl):num(t.isl);if(e!==null&&np<=e&&mv<0){t.exitPrice=String(Math.min(e,num(t.cmp)));t.exitDate=today;}else t.cmp=String(np);});}
   var b=qaSnap(P),sim=qaSim(mut),a=sim.snap,rows=P.open.map(function(x){var np=round2(num(x.t.cmp)*(1+mv/100)),st=ok(x.c.esl)&&np<=x.c.esl&&mv<0,after;
@@ -1627,7 +1787,7 @@ function qaMarketMove(P,mv,isIdx){
   return qaWrap(h+qaImpact(b,a)+qaDis(),['What if market falls 10%','What if market rises 5%','What if all SLs hit']);
 }
 function qaAllSL(P){
-  if(!P.open.length)return qaErr('There are no open positions.');
+  if(!P.nPos)return qaErr('There are no open positions.');
   var list=P.open.slice().sort(function(a,b){return a.c.lockedPnl-b.c.lockedPnl;});
   var h=qaH('&#128721;','If every stop-loss is hit','Account value '+fmtINR(P.equity,0)+' \u2192 <b>'+fmtINR(P.worst,0)+'</b>');
   h+=qaKV([['Account after',fmtINR(P.worst,0)+' <small>('+spct(P.worstPct)+' vs capital)</small>',tone(P.worstPct)],['Change from now',fmtSigned(P.worst-P.equity,0),'neg'],['Capital lost',fmtINR(P.capAtRisk,0)+' <small>'+pct(P.capAtRiskPct)+'</small>',P.capAtRisk>0?'neg':'pos'],['Profit still kept',fmtINR(P.locked,0),'pos']]);
@@ -1646,10 +1806,10 @@ function qaAllTargets(P){
   return qaWrap(h+qaImpact(b,sim.snap)+qaDis(),['What if all SLs hit']);
 }
 function qaExitAll(P){
-  if(!P.open.length)return qaErr('There are no open positions.');
-  var today=todayISO();function mut(tr){tr.forEach(function(t){if(num(t.exitPrice)===null&&num(t.qty)>0&&num(t.cmp)!==null){t.exitPrice=t.cmp;t.exitDate=today;}});}
+  if(!P.nPos)return qaErr('There are no open positions.');
+  var today=todayISO();function mut(tr){var seen={};tr.forEach(function(t){if(num(t.exitPrice)===null&&num(t.qty)>0&&num(t.cmp)!==null){t.exitPrice=t.cmp;t.exitDate=today;t.noDP=seen[pidOf(t)]?'1':'';seen[pidOf(t)]=1;}});}
   var b=qaSnap(P),sim=qaSim(mut),a=sim.snap,chg_=P.open.reduce(function(s,x){return s+x.c.sellChg;},0);
-  var h=qaH('&#128682;','Exit every position at CMP',P.open.length+' positions')+qaKV([['Realised now','<b>'+fmtSigned(P.unreal,0)+'</b>',tone(P.unreal)],['Sell charges',fmtINR(chg_,0),'amber'],['Cash after',fmtINR(a.cash,0),''],['Account value',fmtINR(a.equity,0),'']]);
+  var h=qaH('&#128682;','Exit every position at CMP',P.nPos+' positions')+qaKV([['Realised now','<b>'+fmtSigned(P.unreal,0)+'</b>',tone(P.unreal)],['Sell charges',fmtINR(chg_,0),'amber'],['Cash after',fmtINR(a.cash,0),''],['Account value',fmtINR(a.equity,0),'']]);
   h+=qaImpact(b,a)+'<div class="qa-acts">'+qaAct('&#10003; Record exit of all at CMP',function(){mut(state.trades);},'All positions closed at CMP')+'</div>'+qaDis();
   return qaWrap(h,['What if all SLs hit']);
 }
@@ -1679,7 +1839,7 @@ function qaDimWord(s){
 }
 function qaGroupReport(dim,P,s){
   var gs=anGroups(dim,P),lbl=anDimLabel(dim),cl=gs.filter(function(g){return g.n>0;});
-  var h=qaH('&#128200;','Performance by '+lbl,P.closed.length+' closed \u00b7 '+P.open.length+' open');
+  var h=qaH('&#128200;','Performance by '+lbl,P.closed.length+' closed \u00b7 '+P.nPos+' open');
   if(!cl.length){h+=qaNote('No closed trades yet, so there are no results by '+lbl.toLowerCase()+'. Current open exposure:','info');
     return qaWrap(h+qaTbl([lbl,'Open','Invested','Open risk'],gs.filter(function(g){return g.nOpen;}).map(function(g){return [esc(anKeyLabel(dim,g.key)),String(g.nOpen),fmtINR(g.openInv,0),fmtINR(g.openRisk,0)];}),1),['Insights','Sector allocation']);}
   h+=qaTbl([lbl,'Trades','Win %','Net','Avg','PF','Open'],gs.map(function(g){return [esc(anKeyLabel(dim,g.key)),String(g.n),pct(g.winRate,0),'<b class="'+tone(g.net)+'">'+(g.n?fmtSigned(g.net,0):'\u2014')+'</b>','<span class="'+tone(g.avg)+'">'+fmtSigned(g.avg,0)+'</span>',fmtPF(g.pf),g.nOpen?String(g.nOpen):'\u2014'];}),1);
@@ -1780,7 +1940,7 @@ function qaStatus(s,P){
     return qaWrap(qaH('&#128161;','Insights from your trades')+ins.map(function(x){return qaNote('<b>'+x.title+'</b><br>'+x.detail,x.level==='good'?'good':x.level==='warning'?'warn':x.level==='critical'?'bad':'info');}).join(''),['Performance by setup','Performance by market condition','Discipline']);}
   if(/\b(how many|count|number of|list|show)\b.*\b(trades?|positions?|stocks?|holdings?)\b|\b(open|closed|all) (trades|positions|holdings)\b|\bholdings\b/.test(s)){var wantClosed=/\bclosed\b/.test(s);
     if(wantClosed)return qaWrap(qaH('&#128193;',P.closed.length+' closed trades')+(P.closed.length?qaClosedList(P.closed):''),['Performance']);
-    return qaListOpen(op.length+' open positions \u00b7 '+P.closed.length+' closed','&#128203;',op,['Stock','Qty','P&amp;L','Status'],function(x){return [esc(symOf(x.t)),nf0.format(num(x.t.qty)),'<span class="'+tone(x.c.pnl)+'">'+fmtSigned(x.c.pnl,0)+'</span>',pill(x.c.status)];},op.slice(0,3).map(function(x){return symOf(x.t).toUpperCase()+' details';}),'No open positions.');}
+    return qaListOpen(op.length+' open positions \u00b7 '+P.closed.length+' closed','&#128203;',op,['Stock','Qty','P&amp;L','Status'],function(x){return [esc(symOf(x.t)),nf0.format(num(x.t.qty)),'<span class="'+tone(x.c.pnl)+'">'+fmtSigned(x.c.pnl,0)+'</span>',pill(x.c.status)];},op.slice(0,3).map(function(x){return plainSym(x.t).toUpperCase()+' details';}),'No open positions.');}
   if(/\b(capital|account value|equity|net worth|portfolio value|total value|how much is my)\b/.test(s))
     return qaWrap(qaH('&#127974;','Account value: '+fmtINR(P.equity,0),spct(P.equityRet)+' on capital '+fmtINR(P.cap,0))+qaKV([['Trading capital',fmtINR(P.cap,0),''],['Realised P&amp;L',fmtSigned(P.realised,0),tone(P.realised)],['Unrealised P&amp;L',fmtSigned(P.unreal,0),tone(P.unreal)],['Market value of holdings',fmtINR(P.value,0),''],['Free cash',fmtINR(P.cash,0),''],['If all SLs hit',fmtINR(P.worst,0),tone(P.worstPct)]]),['Portfolio summary']);
   if(/\b(invested|deployed|utili[sz]ation|exposure)\b/.test(s))
@@ -1792,7 +1952,7 @@ function qaStatus(s,P){
 }
 function qaSummary(P){
   var S=P.S,RS=riskScore(P),sug=buildSuggestions(P,actionPlan(P)).filter(function(x){return x.level==='critical'||x.level==='warning';});
-  var h=qaH('&#128203;','Portfolio summary',(S.owner?esc(S.owner)+' \u00b7 ':'')+P.open.length+' open \u00b7 '+P.closed.length+' closed');
+  var h=qaH('&#128203;','Portfolio summary',(S.owner?esc(S.owner)+' \u00b7 ':'')+P.nPos+' open \u00b7 '+P.closed.length+' closed');
   h+=qaKV([['Account value',fmtINR(P.equity,0)+' <small>'+spct(P.equityRet)+'</small>',tone(P.equityRet)],['Total P&amp;L',fmtSigned(P.unreal+P.realised,0),tone(P.unreal+P.realised)],['Heat',pct(P.heat)+' <small>limit '+S.maxHeat+'%</small>',heatCls(P)],['Capital at risk',fmtINR(P.capAtRisk,0),P.capAtRisk>0?'neg':'pos'],['If all SLs hit',fmtINR(P.worst,0)+' <small>'+spct(P.worstPct)+'</small>',tone(P.worstPct)],['Free cash',fmtINR(P.cash,0)+' <small>'+pct(P.cashPct,1)+'</small>',P.cashPct<S.minCash?'amber':''],['Risk score',RS.score+' \u00b7 '+RS.label,RS.cls==='ok'?'pos':RS.cls==='mid'?'amber':'neg'],['Largest position',P.largest?esc(symOf(P.largest.t))+' '+pct(P.largest.c.posPct,1):'\u2014',P.largest&&P.largest.c.posPct>S.maxPosition?'warn':'']]);
   if(sug.length)h+=qaSec('Needs attention')+'<ul class="qa-list">'+sug.slice(0,4).map(function(x){return '<li>'+x.title+'</li>';}).join('')+'</ul>';
   return qaWrap(h,['What should I do','Which stock is riskiest','What if market falls 5%','Performance by setup']);
@@ -1816,6 +1976,7 @@ var QA_GLOSS=[
   [/\bwin rate\b/,'Win rate','Winning closed trades \u00f7 all closed trades.'],
   [/\bpayoff\b/,'Payoff ratio','Average win \u00f7 average loss. With payoff P you need a win rate above 1/(1+P) to profit.'],
   [/\bdrawdown\b/,'Max drawdown','The largest fall of your closed-trade equity curve from a peak.'],
+  [/\btranches?\b|\baverage (buy )?price\b|\bavg (buy )?price\b/,'Tranche & average price','Each separate buy of a stock is a tranche (T1, T2\u2026) with its own buy price, initial SL and trailing SL. The position shows a Kite-style average buy price, but risk and R are always measured per tranche. When you sell, you choose how many shares come from each tranche; Review counts the whole position as one trade once it is fully closed.'],
   [/\bsqn\b|system quality/,'SQN (System Quality Number)','\u221an \u00d7 average R \u00f7 standard deviation of R (n capped at 100). Below 1.6 poor, 2\u20132.5 average, 2.5\u20133 good, 3+ excellent. Needs about 30 closed trades to be reliable. See Review \u2192 Summary.'],
   [/\brecovery factor\b/,'Recovery factor','Net realised profit \u00f7 maximum drawdown. Above 2 means profits comfortably outweigh the deepest dip.'],
   [/\btarget capture\b/,'Target capture','How much of the planned move (buy \u2192 target) you captured at exit, on average. See Review \u2192 Discipline.'],
@@ -1840,15 +2001,16 @@ function qaDecline(kind,sym){
 }
 function qaNotFound(u,sug){sug=sug||qaSuggest(u);return qaWrap(qaH('&#128269;','I can\u2019t find \u201c'+esc(u)+'\u201d in your journal')+'<p>'+(sug.length?'Did you mean one of these?':'Your journal has: '+qaSymList().slice(0,10).map(esc).join(', ')+'.')+'</p>'+qaNote('To plan a new trade: \u201cBuy 100 '+esc(u)+' at 500 SL 480\u201d.','info'),sug.map(function(x){return x+' details';}).concat(['Buy 100 '+u+' at 500 SL 480']));}
 function qaFallback(){return qaWrap(qaH('&#129300;','I didn\u2019t understand that')+'<p>I answer questions about the trades, risk, charges and performance in your journal. I can\u2019t answer general questions or anything that needs internet data. Try one of these:</p>',qaDefaultChips());}
-function qaDefaultChips(){var o=portfolio().open.map(function(x){return symOf(x.t).toUpperCase();}),a=o[0]||'TCS',b=o[1]||a;return ['Portfolio summary','Sell '+a+' at CMP','What if '+b+' falls 5%','What if market falls 5%','Which stock is riskiest','Performance by setup','Help'];}
+function qaDefaultChips(){var o=portfolio().open.map(function(x){return plainSym(x.t).toUpperCase();}),a=o[0]||'TCS',b=o[1]||a;return ['Portfolio summary','Sell '+a+' at CMP','What if '+b+' falls 5%','What if market falls 5%','Which stock is riskiest','Performance by setup','Help'];}
 function qaHelp(){
-  var P=portfolio(),o=P.open.map(function(x){return {s:symOf(x.t).toUpperCase(),c:num(x.t.cmp),x:x};}),a=o[0]||{s:'TCS',c:3900},b=o[1]||a,c=o[2]||b;
+  var P=portfolio(),o=P.open.map(function(x){return {s:plainSym(x.t).toUpperCase(),c:num(x.t.cmp),x:x};}),a=o[0]||{s:'TCS',c:3900},b=o[1]||a,c=o[2]||b;
   function grp(t,list){return qaSec(t)+qaChips(list);}
   return qaH('&#128172;','What you can ask me','Offline \u00b7 uses only your journal data \u00b7 exact numbers')+
     grp('Sell / exit what-ifs',['Sell '+a.s+' at '+Math.round(a.c*1.05),'Sell half '+b.s+' at CMP','Sell 25% of '+c.s+' at '+Math.round(c.c*1.03),'Exit all at CMP'])+
     grp('Stops',['Trail '+a.s+' SL to break even','Trail '+b.s+' SL 5% below CMP','Where should '+a.s+' SL be to lock 5000 profit','Which stops should I trail'])+
     grp('Price moves',['What if '+b.s+' falls 5%','What if '+c.s+' goes to '+Math.round(c.c*1.1),'What if '+a.s+' hits SL','What if market falls 5%','What if all SLs hit','What if all targets hit'])+
     grp('New trades / add more',['Buy 100 TCS at 3900 SL 3820 target 4100','How many shares of HDFCBANK at 1600 with SL 1560','Add 50 '+b.s+' at CMP'])+
+    grp('Tranches (several buys / sells)',['Add 50 '+b.s+' at CMP SL '+Math.round(b.c*0.95),'Sell 100 '+a.s+' T1 at '+Math.round(a.c*1.04),'Trail '+a.s+' T2 SL to break even',a.s+' details','What is a tranche'])+
     grp('Portfolio status',['Portfolio summary','Which stock is riskiest','Am I breaking any rules','What should I do','How much cash do I have','Risk score','Sector allocation','Which stocks are near SL'])+
     grp('Performance & analytics',['Win rate','Performance by setup','Performance by market condition','Best sector','P&L this month','Insights','Discipline','Best closed trades'])+
     grp('Trade facts',[a.s+' details','Break-even of '+b.s,'Charges for '+a.s,'At what price does '+c.s+' give 10000 profit','Compare '+a.s+' and '+b.s])+
@@ -1858,11 +2020,14 @@ function qaHelp(){
 function qaGreet(P){
   var S=P.S,RS=riskScore(P);
   if(!state.trades.length)return qaWrap(qaH('&#128075;','Hi'+(S.owner?' '+esc(S.owner):'')+'! I\u2019m your journal assistant')+'<p>Your journal is empty. Add trades or import your backup, then ask me anything about them.</p>',['Help']);
-  return qaWrap(qaH('&#128075;','Hi'+(S.owner?' '+esc(S.owner):'')+'! Ask me about your trades','Offline \u00b7 answers use only your journal data')+'<p>You have <b>'+P.open.length+'</b> open position'+(P.open.length===1?'':'s')+', heat <b>'+pct(P.heat)+'</b>, risk score <b>'+RS.score+'</b> ('+RS.label+'). Type a question or tap an example:</p>',qaDefaultChips());
+  return qaWrap(qaH('&#128075;','Hi'+(S.owner?' '+esc(S.owner):'')+'! Ask me about your trades','Offline \u00b7 answers use only your journal data')+'<p>You have <b>'+P.nPos+'</b> open position'+(P.nPos===1?'':'s')+', heat <b>'+pct(P.heat)+'</b>, risk score <b>'+RS.score+'</b> ('+RS.label+'). Type a question or tap an example:</p>',qaDefaultChips());
 }
 /* ---- main router ---- */
+var QA_TR=null;
+function qaTrSpec(s){var m=s.match(/\b(?:t|tranche|lot)\s*#?\s*(\d{1,2})\b/i);return m?parseInt(m[1],10):null;}
 function askJournal(raw){
   var s0=qaNorm(raw),s=s0.toLowerCase();
+  QA_TR=qaTrSpec(s);if(QA_TR!==null){s0=s0.replace(/\b(?:t|tranche|lot)\s*#?\s*\d{1,2}\b/ig,' ').replace(/\s+/g,' ').trim();s=s0.toLowerCase();}
   if(!s)return qaHelp();
   var P=portfolio();
   if(/^(hi|hello|hey|hii|helo|good (morning|afternoon|evening)|namaste|vanakkam)\b/.test(s)&&s.split(' ').length<=4)return qaGreet(P);
@@ -1984,28 +2149,33 @@ function updateChrome(P){
   P=P||portfolio();var S=P.S,sug=buildSuggestions(P,actionPlan(P));
   var crit=sug.filter(function(s){return s.level==='critical';}).length,warn=sug.filter(function(s){return s.level==='warning';}).length;
   var bA=$('bAdv');if(bA){bA.textContent=(crit+warn)?String(crit+warn):'';bA.className='badge'+(crit?' crit':(warn?' hot':''));}
-  var bT=$('bTrk');if(bT)bT.textContent=P.open.length?String(P.open.length):'';
+  var bT=$('bTrk');if(bT)bT.textContent=P.nPos?String(P.nPos):'';
   var sub=$('abSub');if(sub)sub.innerHTML=(S.owner?esc(S.owner)+' \u00b7 ':'')+fmtINR(P.cap,0)+' \u00b7 Heat <b class="'+heatCls(P)+'">'+pct(P.heat,1)+'</b>';
 }
 
-/* ---------- TRADES ---------- */
+
+/* ---------- TRADES: positions with tranches (v7) ---------- */
 function syncChips(){document.querySelectorAll('#statusFilter .chip').forEach(function(c){c.classList.toggle('on',c.dataset.f===ui.filter);});}
+function trCount(g){var s={};g.all.forEach(function(x){s[trNo(x.t)]=1;});return Object.keys(s).length;}
+function trSnap(){return JSON.stringify(state.trades);}
+function trRestore(bak){state.trades=JSON.parse(bak);save();if(sheetOpen()&&ui.editPid&&lotsOf(ui.editPid).length&&ui.sheetMode==='pos')openEditor(lotsOf(ui.editPid)[0].id);else if(sheetOpen())closeSheet();refreshCurrent();}
 function tradeList(){
-  var S=cfg(),q=(ui.search||'').trim().toLowerCase();
-  var list=state.trades.map(function(t){return {t:t,c:calc(t)};}).filter(function(x){
-    var f=ui.filter,c=x.c;
-    if(f==='open'&&c.closed)return false;
-    if(f==='closed'&&!c.closed)return false;
-    if(f==='risk'&&!(c.open&&c.capAtRisk>0))return false;
-    if(f==='near'&&!(c.open&&ok(c.distSL)&&c.distSL<S.nearSL))return false;
-    if(f==='locked'&&!(c.open&&c.lockedPnl>0))return false;
-    if(q&&[x.t.symbol,x.t.sector,x.t.setup,x.t.market,x.t.notes].join(' ').toLowerCase().indexOf(q)<0)return false;
+  var P=portfolio(),S=P.S,q=(ui.search||'').trim().toLowerCase();
+  var list=P.posList.filter(function(g){
+    var a=g.agg,c=a?a.c:null,f=ui.filter;
+    if(f==='open'&&!(g.isOpen||!a))return false;
+    if(f==='closed'&&!(a&&!g.isOpen))return false;
+    if(f==='risk'&&!(g.isOpen&&c.capAtRisk>0))return false;
+    if(f==='near'&&!(g.isOpen&&ok(c.distSL)&&c.distSL<S.nearSL))return false;
+    if(f==='locked'&&!(g.isOpen&&c.lockedPnl>0))return false;
+    if(q){var txt=g.all.map(function(x){var t=x.t;return [t.symbol,t.sector,t.setup,t.market,t.notes,t.tnote].join(' ');}).join(' ').toLowerCase();if(txt.indexOf(q)<0)return false;}
     return true;});
-  var key={risk:function(x){return -(x.c.openRisk||0);},pnl:function(x){return ok(x.c.pnl)?-x.c.pnl:1e15;},pnlA:function(x){return ok(x.c.pnl)?x.c.pnl:1e15;},size:function(x){return -(x.c.posPct||0);},dist:function(x){return ok(x.c.distSL)?x.c.distSL:1e9;},date:function(x){return -(Date.parse((x.t.date||'1970-01-01')+'T00:00:00')||0);}};
-  if(ui.listSort==='sym')list.sort(function(a,b){return symOf(a.t).localeCompare(symOf(b.t));});
+  function tot(g){return g.agg?g.agg.c.pnl+(g.isOpen?sum(g.sold,function(x){return x.c.pnl;}):0):null;}
+  var key={risk:function(g){return -(g.isOpen?g.agg.c.openRisk:0);},pnl:function(g){var v=tot(g);return ok(v)?-v:1e15;},pnlA:function(g){var v=tot(g);return ok(v)?v:1e15;},size:function(g){return -(g.isOpen?g.agg.c.posPct||0:0);},dist:function(g){var d=g.isOpen?g.agg.c.distSL:null;return ok(d)?d:1e9;},date:function(g){var d=g.agg?g.agg.t.date:g.all[0].t.date;return -(Date.parse((d||'1970-01-01')+'T00:00:00')||0);}};
+  if(ui.listSort==='sym')list.sort(function(a,b){return plainSym(a.all[0].t).localeCompare(plainSym(b.all[0].t));});
   else if(key[ui.listSort])list.sort(function(a,b){return key[ui.listSort](a)-key[ui.listSort](b);});
-  else list.sort(function(a,b){return (a.c.closed?1:0)-(b.c.closed?1:0);});
-  return list;
+  else list.sort(function(a,b){function r(g){return !g.agg?0:(g.isOpen?1:2);}return r(a)-r(b);});
+  return {P:P,list:list};
 }
 function ladder(t,c){
   var bp=num(t.bp),cmp=num(t.cmp),sl=c.esl,tg=num(t.target),be=c.be;
@@ -2015,29 +2185,52 @@ function ladder(t,c){
   var a=Math.min(sl,cmp),b=Math.max(sl,cmp),col=cmp>=be?'var(--green)':(cmp>sl?'var(--amber)':'var(--red)');
   return '<div class="lad"><div class="lad-track"><div class="lad-fill" style="left:'+X(a).toFixed(2)+'%;width:'+(X(b)-X(a)).toFixed(2)+'%;background:'+col+'"></div>'+
     '<i class="lad-m sl" style="left:'+X(sl).toFixed(2)+'%"></i><i class="lad-m bp" style="left:'+X(bp).toFixed(2)+'%"></i>'+(tg!==null?'<i class="lad-m tg" style="left:'+X(tg).toFixed(2)+'%"></i>':'')+'<i class="lad-cmp" style="left:'+X(cmp).toFixed(2)+'%"></i></div>'+
-    '<div class="lad-leg"><span><i style="background:var(--red)"></i>SL '+fmtPx(sl)+'</span><span><i style="background:var(--muted)"></i>Buy '+fmtPx(bp)+'</span><span><i style="background:var(--accent)"></i>CMP '+fmtPx(cmp)+'</span>'+(tg!==null?'<span><i style="background:var(--green)"></i>Tgt '+fmtPx(tg)+'</span>':'')+'</div></div>';
+    '<div class="lad-leg"><span><i style="background:var(--red)"></i>SL '+fmtPx(sl)+'</span><span><i style="background:var(--muted)"></i>'+(t._agg?'Avg ':'Buy ')+fmtPx(bp)+'</span><span><i style="background:var(--accent)"></i>CMP '+fmtPx(cmp)+'</span>'+(tg!==null?'<span><i style="background:var(--green)"></i>Tgt '+fmtPx(tg)+'</span>':'')+'</div></div>';
 }
 function cardDyn(t,c,S){
-  if(!c.valid)return '<div class="tc-top"><div><div class="tc-sym">'+esc(symOf(t))+'</div><div class="tc-meta">Incomplete: tap to add quantity and buy price</div></div></div>';
-  var qty=num(t.qty),flags=[];
-  if(c.open&&ok(c.distSL)&&c.distSL<S.nearSL&&c.status!=='SL Breached')flags.push('<span class="pill p-amber">Near SL</span>');
-  if(c.open&&c.posPct>S.maxPosition)flags.push('<span class="pill p-red">Oversized</span>');
-  if(c.open&&ok(c.giveback)&&c.giveback>=S.givebackAlert)flags.push('<span class="pill p-amber">Trail SL</span>');
-  if(c.targetHit)flags.push('<span class="pill p-green">Target hit</span>');
-  var h='<div class="tc-top"><div class="tc-id"><div class="tc-sym">'+esc(symOf(t))+'</div><div class="tc-meta">'+nf0.format(qty)+' @ '+fmtPx(num(t.bp))+' \u00b7 '+c.prod+(ok(c.days)?' \u00b7 '+c.days+'d':'')+'</div></div>'+
-    '<div class="tc-pnl '+tone(c.pnl)+'">'+(ok(c.pnl)?fmtSigned(c.pnl,0):'\u2014')+'<small>'+spct(c.pnlPct)+'</small></div></div>'+
-    '<div class="tc-tags">'+pill(c.status)+flags.join('')+[t.setup,t.market].filter(function(v){return String(v||'').trim();}).map(function(v){return '<span class="pill p-muted">'+esc(v)+'</span>';}).join('')+'</div>';
-  if(c.open&&!c.noSL)h+=ladder(t,c);
-  var g=c.open?[['Open risk',fmtINR(c.openRisk,0),'amber'],['If SL hit',fmtSigned(c.lockedPnl,0),tone(c.lockedPnl)],['To SL',ok(c.distSL)?pct(c.distSL,1):'\u2014',ok(c.distSL)&&c.distSL<S.nearSL?'warn':''],['Weight',pct(c.posPct,1),c.posPct>S.maxPosition?'warn':'']]
-    :(c.closed?[['Exit',fmtPx(num(t.exitPrice)),''],['R',fmtR(c.r),tone(c.r)],['Charges',fmtINR(c.charges,0),'amber'],['Held',ok(c.days)?c.days+'d':'\u2014','']]:[]);
-  if(g.length)h+='<div class="tc-grid">'+g.map(function(x){return '<div><span>'+x[0]+'</span><b class="'+x[2]+'">'+x[1]+'</b></div>';}).join('')+'</div>';
+  if(!c.valid)return '<div class="tc-top"><div><div class="tc-sym">'+esc(plainSym(t))+'</div><div class="tc-meta">Incomplete: tap to add quantity and buy price</div></div></div>';
+  return '<div class="tc-top"><div><div class="tc-sym">'+esc(plainSym(t))+'</div><div class="tc-meta">'+esc(c.status)+': tap to complete</div></div></div>';
+}
+function posDyn(g,S){
+  if(!g.agg)return cardDyn(g.all[0].t,g.all[0].c,S);
+  var a=g.agg,t=a.t,c=a.c,real=sum(g.sold,function(x){return x.c.pnl;}),flags=[],nT=trCount(g);
+  if(g.isOpen){
+    if(ok(c.distSL)&&c.distSL<S.nearSL&&c.status!=='SL Breached')flags.push('<span class="pill p-amber">Near SL</span>');
+    if(c.posPct>S.maxPosition)flags.push('<span class="pill p-red">Oversized</span>');
+    if(ok(c.giveback)&&c.giveback>=S.givebackAlert)flags.push('<span class="pill p-amber">Trail SL</span>');
+    if(c.targetHit)flags.push('<span class="pill p-green">Target hit</span>');
+  }
+  if(nT>1)flags.push('<span class="pill p-blue">'+nT+' tranches</span>');
+  if(g.isOpen&&g.sold.length)flags.push('<span class="pill p-cyan">Partly sold</span>');
+  var h='<div class="tc-top"><div class="tc-id"><div class="tc-sym">'+esc(plainSym(t))+'</div><div class="tc-meta">'+(g.isOpen?nf0.format(c.qty)+' @ '+(g.open.length>1?'avg ':'')+fmtPx(num(t.bp)):nf0.format(c.qty)+' @ '+fmtPx(num(t.bp))+' \u2192 '+fmtPx(num(t.exitPrice)))+' \u00b7 '+c.prod+(ok(c.days)?' \u00b7 '+c.days+'d':'')+'</div></div>'+
+    '<div class="tc-pnl '+tone(c.pnl)+'">'+fmtSigned(c.pnl,0)+'<small>'+spct(c.pnlPct)+(g.isOpen&&g.sold.length?' \u00b7 booked '+fmtSigned(real,0):'')+'</small></div></div>';
+  h+='<div class="tc-tags">'+pill(c.status)+flags.join('')+[t.setup,t.market].filter(function(v){return String(v||'').trim();}).map(function(v){return '<span class="pill p-muted">'+esc(v)+'</span>';}).join('')+'</div>';
+  if(g.isOpen&&g.open.length===1&&!c.noSL)h+=ladder(g.open[0].t,g.open[0].c);
+  var gr=g.isOpen?[['Open risk',fmtINR(c.openRisk,0),'amber'],['If SL hit',fmtSigned(c.lockedPnl,0),tone(c.lockedPnl)],[g.open.length>1?'Nearest SL':'To SL',ok(c.distSL)?pct(c.distSL,1):'\u2014',ok(c.distSL)&&c.distSL<S.nearSL?'warn':''],['Weight',pct(c.posPct,1),c.posPct>S.maxPosition?'warn':'']]
+    :[['Avg exit',fmtPx(num(t.exitPrice)),''],['R',fmtR(c.r),tone(c.r)],['Charges',fmtINR(c.charges,0),'amber'],['Held',ok(c.days)?c.days+'d':'\u2014','']];
+  h+='<div class="tc-grid">'+gr.map(function(x){return '<div><span>'+x[0]+'</span><b class="'+x[2]+'">'+x[1]+'</b></div>';}).join('')+'</div>';
   return h;
 }
-function cardHTML(t,c,S){
-  var quick=c.closed?'<div class="tc-quick"><span class="muted" style="flex:1;font-size:13px">Closed '+fmtDate(t.exitDate)+' at '+fmtPx(num(t.exitPrice))+'</span><button class="btn sm" data-act="edit">Details &#8250;</button></div>'
-    :'<div class="tc-quick"><label>CMP<input data-q="cmp" type="number" inputmode="decimal" step="any" value="'+esc(t.cmp)+'" placeholder="Price"></label><label>Trailing SL<input data-q="tsl" type="number" inputmode="decimal" step="any" value="'+esc(t.tsl)+'" placeholder="'+esc(t.isl||'SL')+'"></label><button class="btn sm" data-act="edit">Details &#8250;</button></div>';
-  return '<div class="tc '+rowClass(c)+'" data-id="'+esc(t.id)+'"><div class="tc-dyn">'+cardDyn(t,c,S)+'</div>'+quick+'</div>';
+function trMini(c){if(!c.open)return '';return '<b class="'+(c.noSL?'neg':tone(c.lockedPnl))+'">'+(c.noSL?'No SL':fmtSigned(c.lockedPnl,0))+'</b><small>risk '+fmtINR(c.openRisk,0)+'</small>';}
+function trRowHTML(x){var t=x.t;return '<div class="trow"><span class="tl">'+trLabel(t)+'</span><span class="tq">'+nf0.format(num(t.qty))+' @ '+fmtPx(num(t.bp))+'<small>'+(t.date?fmtDate(t.date):'no date')+'</small></span><label>SL<input data-q="tsl" data-lot="'+esc(t.id)+'" type="number" inputmode="decimal" step="any" value="'+esc(t.tsl)+'" placeholder="'+esc(t.isl||'SL')+'"></label><span class="tr-m" data-trm="'+esc(t.id)+'">'+trMini(x.c)+'</span></div>';}
+function posQuick(g){
+  if(!g.agg)return '<div class="tc-quick"><span class="muted" style="flex:1;font-size:13px">Needs quantity, buy price and CMP</span><button class="btn sm" data-act="edit">Details &#8250;</button></div>';
+  if(!g.isOpen)return '<div class="tc-quick"><span class="muted" style="flex:1;font-size:13px">Closed '+fmtDate(g.agg.t.exitDate)+(g.sold.length>1?' \u00b7 '+g.sold.length+' sells':'')+'</span><button class="btn sm" data-act="edit">Details &#8250;</button></div>';
+  var lo=g.open,h='';
+  if(lo.length>1)h+='<div class="tc-tr"><div class="tr-hd"><span></span><span>Qty @ buy</span><span>Trailing SL</span><span>If SL hit</span></div>'+lo.map(trRowHTML).join('')+'</div>';
+  h+='<div class="tc-quick"><label>CMP<input data-q="cmp" type="number" inputmode="decimal" step="any" value="'+esc(lo[0].t.cmp)+'" placeholder="Price"></label>'+
+    (lo.length===1?'<label>Trailing SL<input data-q="tsl" data-lot="'+esc(lo[0].t.id)+'" type="number" inputmode="decimal" step="any" value="'+esc(lo[0].t.tsl)+'" placeholder="'+esc(lo[0].t.isl||'SL')+'"></label>':'')+'</div>'+
+    '<div class="tc-acts"><button class="btn sm" data-act="addtr">&#65291; Add tranche</button><button class="btn sm" data-act="sell">&#8675; Sell</button><button class="btn sm" data-act="edit">Details &#8250;</button></div>';
+  return h;
 }
+function posCard(g,S){var a=g.agg,id=a?a.t.id:g.all[0].t.id;return '<div class="tc '+(a?rowClass(a.c):'')+'" data-pid="'+esc(g.pid)+'" data-id="'+esc(id)+'"><div class="tc-dyn">'+posDyn(g,S)+'</div>'+posQuick(g)+'</div>';}
+function refreshCard(card){var P=portfolio(),g=P.posMap[card.dataset.pid];if(!g)return;card.className='tc '+(g.agg?rowClass(g.agg.c):'');card.querySelector('.tc-dyn').innerHTML=posDyn(g,P.S);g.open.forEach(function(x){var el=card.querySelector('[data-trm="'+x.t.id+'"]');if(el)el.innerHTML=trMini(x.c);});renderStrip(P);updateChrome(P);}
+function dupOpenSyms(P){var m={};P.openPos.forEach(function(a){var s=String(a.t.symbol||'').toUpperCase();(m[s]=m[s]||[]).push(a);});return Object.keys(m).filter(function(s){return s&&m[s].length>1;});}
+function mergePositions(intoPid,fromPid){if(intoPid===fromPid)return;var off=nextTr(intoPid)-1,lead=openLotsOf(intoPid)[0]||lotsOf(intoPid)[0];lotsOf(fromPid).forEach(function(t){t.pid=intoPid;t.tr=String(trNo(t)+off);});
+  lotsOf(intoPid).forEach(function(t){if(lead&&lead.cmp&&num(t.exitPrice)===null)t.cmp=lead.cmp;['target','sector','setup','market'].forEach(function(k){if(!String(t[k]||'').trim()&&lead&&lead[k])t[k]=lead[k];});});}
+function mergeSym(sym){var pids=[];state.trades.forEach(function(t){var k=pidOf(t);if(pids.indexOf(k)<0&&String(t.symbol||'').toUpperCase()===sym&&openLotsOf(k).length)pids.push(k);});
+  pids.sort(function(a,b){var da=(lotsOf(a).map(function(t){return t.date||'9999';}).sort()[0]),db=(lotsOf(b).map(function(t){return t.date||'9999';}).sort()[0]);return da<db?-1:1;});
+  for(var i=1;i<pids.length;i++)mergePositions(pids[0],pids[i]);return pids[0];}
 function renderStrip(P){
   var el=$('trkStrip');if(!el)return;var S=P.S;
   function ts(l,v,s,cls){return '<div class="ts"><div class="l">'+l+'</div><div class="v '+(cls||'')+'">'+v+'</div><div class="s">'+(s||'')+'</div></div>';}
@@ -2049,13 +2242,123 @@ function renderStrip(P){
     ts('Invested',fmtINR(P.invested,0),P.open.length+' open');
 }
 function renderTrades(){
-  var P=portfolio(),S=P.S;renderStrip(P);
-  var list=tradeList();
-  $('trkCount').textContent=state.trades.length+' trade'+(state.trades.length===1?'':'s')+' \u00b7 '+P.open.length+' open'+(list.length!==state.trades.length?' \u00b7 '+list.length+' shown':'');
-  $('tradeList').innerHTML=list.length?list.map(function(x){return cardHTML(x.t,x.c,S);}).join(''):(state.trades.length?'<div class="empty">No trades match this filter.</div>':emptyCard('No trades yet. Tap <b>+</b> to add your first trade.',[['&#65291; Add trade','add'],['&#8679; Import backup','import','']]));
+  var r=tradeList(),P=r.P,S=P.S,list=r.list,nAll=P.posList.length;renderStrip(P);
+  $('trkCount').textContent=nAll+' position'+(nAll===1?'':'s')+' \u00b7 '+P.nPos+' open'+(list.length!==nAll?' \u00b7 '+list.length+' shown':'');
+  var dups=dupOpenSyms(P),hint=dups.map(function(s){return '<div class="merge-box">&#128279; <b>'+esc(s)+'</b> has '+P.openPos.filter(function(a){return String(a.t.symbol||'').toUpperCase()===s;}).length+' separate open positions. Merge them into one position with tranches? <button class="btn sm" data-merge="'+esc(s)+'">Merge</button></div>';}).join('');
+  $('tradeList').innerHTML=hint+(list.length?list.map(function(g){return posCard(g,S);}).join(''):(state.trades.length?'<div class="empty">No positions match this filter.</div>':emptyCard('No trades yet. Tap <b>+</b> to add your first trade.',[['&#65291; Add trade','add'],['&#8679; Import backup','import','']])));
   updateChrome(P);
 }
 
+/* ---------- POSITION SHEET ---------- */
+var PE_FIELDS=[['symbol','Symbol','text','full'],['cmp','CMP (all tranches)','number'],['target','Target','number'],['product','Product','select'],['exchange','Exchange','select'],['sector','Sector','text'],['setup','Setup','text'],['market','Market condition','text','full'],['notes','Notes / lessons','textarea','full']];
+var LE_FIELDS=[['date','Buy date','date'],['qty','Quantity','number'],['bp','Buy price','number'],['isl','Initial SL','number'],['tsl','Trailing SL','number'],['tnote','Tranche note','text']];
+var SOLD_FIELDS=[['exitDate','Sell date','date'],['exitPrice','Sell price','number']];
+function peField(f,t){var k=f[0],v=t[k]==null?'':t[k],inner;
+  if(f[2]==='select')inner='<select data-pe="'+k+'">'+selOpts(k,k==='product'?prodOf(t):exOf(t))+'</select>';
+  else if(f[2]==='textarea')inner='<textarea data-pe="'+k+'" rows="2">'+esc(v)+'</textarea>';
+  else inner='<input data-pe="'+k+'" type="'+f[2]+'"'+(/^(sector|setup|market)$/.test(k)?' list="dl_'+k+'" autocomplete="off"':'')+(f[2]==='number'?' step="any" min="0" inputmode="decimal"':'')+(k==='symbol'?' autocapitalize="characters" autocomplete="off"':'')+' value="'+esc(v)+'">';
+  return '<div class="fld'+(f[3]?' '+f[3]:'')+'"><label>'+f[1]+'</label>'+inner+'</div>';}
+function leField(f,t){var k=f[0],v=t[k]==null?'':t[k];return '<div class="fld'+(k==='tnote'?' full':'')+'"><label>'+f[1]+'</label><input data-le="'+k+'" data-lot="'+esc(t.id)+'" type="'+f[2]+'"'+(f[2]==='number'?' step="any" min="0" inputmode="decimal"':'')+' value="'+esc(v)+'"'+(k==='tsl'?' placeholder="optional"':'')+(k==='tnote'?' placeholder="optional"':'')+'></div>';}
+function posR(g){var all=g.open.concat(g.sold);if(!all.length||!all.every(function(x){return ok(x.c.initRisk);}))return null;var ir=sum(all,function(x){return x.c.initRisk;});return ir?sum(all,function(x){return x.c.pnl;})/ir:null;}
+function posSumHTML(g,P){
+  if(!g.agg)return '<div class="vmsg">Enter quantity, buy price and CMP to see the position.</div>';
+  var a=g.agg,c=a.c,t=a.t,real=sum(g.sold,function(x){return x.c.pnl;}),pr=posR(g);
+  var kv=g.isOpen?[['Open quantity',nf0.format(c.qty)+' <small>'+g.open.length+' tranche'+(g.open.length>1?'s':'')+'</small>'],['Average buy (Kite)',fmtPx(num(t.bp))],['Invested',fmtINR(c.invested,0)],['Market value',fmtINR(c.value,0)+' <small>'+pct(c.posPct,1)+' of cap</small>',c.posPct>P.S.maxPosition?'warn':''],['Unrealised',fmtSigned(c.pnl,0)+' <small>'+spct(c.pnlPct)+'</small>',tone(c.pnl)],['Booked so far',g.sold.length?fmtSigned(real,0):'\u2014',g.sold.length?tone(real):''],['Total P&amp;L',fmtSigned(c.pnl+real,0),tone(c.pnl+real)],['Position R',fmtR(pr),tone(pr)],['Open risk',fmtINR(c.openRisk,0),'amber'],['If all SLs hit',fmtSigned(c.lockedPnl,0),tone(c.lockedPnl)],['Stop-losses',c.noSL?'<b class="neg">missing</b>':(Math.abs(c.eslMin-c.eslMax)<0.005?fmtPx(c.eslMin):fmtPx(c.eslMin)+' \u2013 '+fmtPx(c.eslMax)),''],['Break-even (avg)',fmtPx(c.be),'']]
+    :[['Bought',nf0.format(c.qty)+' @ avg '+fmtPx(num(t.bp))],['Sold @ avg',fmtPx(num(t.exitPrice))],['Net P&amp;L',fmtSigned(c.pnl,0)+' <small>'+spct(c.pnlPct)+'</small>',tone(c.pnl)],['R-multiple',fmtR(c.r),tone(c.r)],['Charges',fmtINR(c.charges,0),'amber'],['Held',ok(c.days)?c.days+' days':'\u2014','']];
+  return '<div class="kv ps-kv">'+kv.map(function(p){return '<div><span>'+p[0]+'</span><b class="'+(p[2]||'')+'">'+p[1]+'</b></div>';}).join('')+'</div>';
+}
+function lotLine(x,S){var t=x.t,c=x.c,v=validate(t),msgs=Object.keys(v).map(function(k){return '<div class="msg '+(v[k][0]==='bad'?'neg':'amber')+'">\u26a0 '+esc(v[k][1])+'</div>';}).join('');
+  if(!c.valid)return msgs+'<span class="muted">Enter quantity and buy price.</span>';
+  if(c.open)return '<div class="lm">'+pill(c.status)+'<span>Risk <b class="amber">'+fmtINR(c.openRisk,0)+'</b></span><span>If SL hit <b class="'+tone(c.lockedPnl)+'">'+fmtSigned(c.lockedPnl,0)+'</b></span><span>R <b class="'+tone(c.r)+'">'+fmtR(c.r)+'</b></span><span>To SL <b>'+(ok(c.distSL)?pct(c.distSL,1):'\u2014')+'</b></span><span>1R <b>'+(ok(c.initRisk)?fmtINR(c.initRisk,0):'\u2014')+'</b></span></div>'+msgs;
+  return '<div class="lm">'+pill(c.status)+'<span>Net <b class="'+tone(c.pnl)+'">'+fmtSigned(c.pnl,0)+'</b></span><span>R <b class="'+tone(c.r)+'">'+fmtR(c.r)+'</b></span><span>Charges <b>'+fmtINR(c.charges,0)+'</b></span></div>'+msgs;}
+function trancheCard(x,S){var t=x.t;return '<div class="trc"><div class="trc-h"><b>'+trLabel(t)+'</b><span class="muted">'+(t.date?'bought '+fmtDate(t.date):'no buy date')+'</span><button class="icon-btn" data-sh="deltr" data-lot="'+esc(t.id)+'" aria-label="Delete tranche" title="Delete tranche">&#128465;</button></div><div class="form-grid">'+LE_FIELDS.map(function(f){return leField(f,t);}).join('')+'</div><div class="lot-m" data-lm="'+esc(t.id)+'">'+lotLine(x,S)+'</div><details class="more-m"><summary>All metrics for '+trLabel(t)+'</summary><div data-lmx="'+esc(t.id)+'">'+metricsHTML(t)+'</div></details></div>';}
+function soldCard(x,S){var t=x.t;return '<div class="trc sold"><div class="trc-h"><b>'+trLabel(t)+' \u00b7 sold '+nf0.format(num(t.qty))+'</b><span class="muted">bought @ '+fmtPx(num(t.bp))+(t.tnote?' \u00b7 '+esc(t.tnote):'')+'</span><button class="btn sm" data-sh="undosell" data-lot="'+esc(t.id)+'">&#8634; Undo</button></div><div class="form-grid">'+SOLD_FIELDS.map(function(f){return leField(f,t);}).join('')+'</div><div class="lot-m" data-lm="'+esc(t.id)+'">'+lotLine(x,S)+'</div></div>';}
+function openEditor(id){
+  var t0=findTrade(id);if(!t0)return;var pid=pidOf(t0),P=portfolio(),g=P.posMap[pid];if(!g)return;
+  ui.sheetMode='pos';ui.editPid=pid;ui.editId=id;var S=P.S,lead=(g.open[0]||g.all[0]).t,nT=trCount(g),real=sum(g.sold,function(x){return x.c.pnl;});
+  var openL=g.all.filter(function(x){return num(x.t.exitPrice)===null;}).sort(function(a,b){return trNo(a.t)-trNo(b.t);});
+  var h='<div id="psSum">'+posSumHTML(g,P)+'</div>';
+  var other=g.isOpen?openPosFor(lead.symbol,pid):null;
+  if(other)h+='<div class="merge-box">&#128279; Another open <b>'+esc(plainSym(lead))+'</b> position exists. <button class="btn sm" data-sh="merge" data-other="'+esc(other)+'">Merge as tranches</button></div>';
+  if(openL.length)h+='<div class="mg-h">Open tranches <small>each keeps its own stop-loss</small></div>'+openL.map(function(x){return trancheCard(x,S);}).join('');
+  if(g.isOpen)h+='<div class="btn-row" style="justify-content:flex-start;margin:4px 0 6px"><button class="btn sm" data-sh="addtr">&#65291; Add tranche</button><button class="btn sm" data-sh="sell">&#8675; Sell shares</button></div>';
+  if(g.sold.length)h+='<div class="mg-h">Sells <small>'+g.sold.length+' exit'+(g.sold.length>1?'s':'')+' \u00b7 booked '+fmtSigned(real,0)+'</small></div>'+g.sold.map(function(x){return soldCard(x,S);}).join('');
+  h+='<div class="mg-h">Position details <small>apply to all tranches</small></div><div class="form-grid">'+PE_FIELDS.map(function(f){return peField(f,lead);}).join('')+'</div>';
+  var foot=(g.isOpen?'<button class="btn" data-sh="closeall">&#10003; Close all at CMP</button>':'')+'<button class="btn danger" data-sh="delpos">&#128465; Delete</button><button class="btn primary" data-sh="done">Done</button>';
+  openSheet(esc(plainSym(lead))+(nT>1?' <span class="muted" style="font-size:13px;font-weight:600">\u00b7 '+nT+' tranches</span>':''),h,foot);
+}
+function refreshPosSheet(){var P=portfolio(),g=P.posMap[ui.editPid];if(!g)return;var s=$('psSum');if(s)s.innerHTML=posSumHTML(g,P);
+  g.all.forEach(function(x){var el=document.querySelector('#sheetBody [data-lm="'+x.t.id+'"]');if(el)el.innerHTML=lotLine(x,P.S);var mx=document.querySelector('#sheetBody [data-lmx="'+x.t.id+'"]');if(mx)mx.innerHTML=metricsHTML(x.t);});}
+function closeAllAtCmp(pid){var lots=openLotsOf(pid);if(!lots.length)return;var cmp=num(lots[0].cmp);if(cmp===null){toast('Enter CMP first');return;}var bak=trSnap();
+  sellLots(state.trades,lots.map(function(t){return {id:t.id,q:num(t.qty)};}),cmp,todayISO(),'');save();haptic();openEditor(lots[0].id);toast(plainSym(lots[0])+' closed at '+fmtPx(cmp),'Undo',function(){trRestore(bak);});}
+
+/* ---------- ADD TRANCHE ---------- */
+var AT_FIELDS=[['date','Buy date','date',''],['qty','Quantity','number','Shares'],['bp','Buy price','number','\u20b9'],['isl','Initial stop-loss','number','\u20b9 for this tranche'],['tnote','Why this add? (optional)','text','e.g. Pullback to 20 EMA','full']];
+function openAddTranche(pid){
+  var all=lotsOf(pid);if(!all.length)return;var lead=openLotsOf(pid)[0]||all[0];ui.sheetMode='addtr';ui.editPid=pid;
+  var body='<p class="hint" style="margin-top:0">Adds <b>T'+nextTr(pid)+'</b> to your <b>'+esc(plainSym(lead))+'</b> position with its <b>own stop-loss</b>. The average buy price updates like in Kite; each tranche keeps its own risk.</p><div class="form-grid">'+
+    AT_FIELDS.map(function(f){var id='at_'+f[0];return '<div class="fld'+(f[4]?' '+f[4]:'')+'"><label for="'+id+'">'+f[1]+'</label><input id="'+id+'" type="'+f[2]+'"'+(f[2]==='number'?' step="any" min="0" inputmode="decimal"':'')+' placeholder="'+esc(f[3]||'')+'"'+(f[0]==='date'?' value="'+todayISO()+'"':'')+(f[0]==='bp'?' value="'+esc(lead.cmp||'')+'"':'')+'></div>';}).join('')+'</div><div class="qa-out" id="atOut"></div>';
+  openSheet('&#65291; Add tranche \u00b7 '+esc(plainSym(lead)),body,'<button class="btn" data-sh="back">&#8249; Back</button><button class="btn primary" data-sh="atok">&#10003; Add tranche</button>');atPreview();
+}
+function atTranche(){var pid=ui.editPid,lead=openLotsOf(pid)[0]||lotsOf(pid)[0],t=blankTrade();['symbol','product','exchange','cmp','target','sector','setup','market','notes'].forEach(function(k){t[k]=lead[k];});
+  ['date','qty','bp','isl','tnote'].forEach(function(k){var e=$('at_'+k);if(e)t[k]=e.value;});t.pid=pid;t.tr=String(nextTr(pid));if(!t.cmp)t.cmp=t.bp;return t;}
+function atPreview(){
+  var out=$('atOut');if(!out)return;var t=atTranche(),S=cfg(),P=portfolio(),c=calc(t),g=P.posMap[ui.editPid];
+  if(!c.valid){out.innerHTML='<span>Enter <b>Quantity</b> and <b>Buy price</b> for a live check.</span>';return;}
+  var a=g&&g.isOpen?g.agg.c:null,qOld=a?a.qty:0,invOld=a?a.invested:0,avgOld=qOld?invOld/qOld:null,qNew=qOld+num(t.qty),avgNew=(invOld+c.invested)/qNew;
+  var sim=qaSim(function(tr){tr.push(JSON.parse(JSON.stringify(t)));}),g2=sim.P.posMap[ui.editPid],a2=g2&&g2.isOpen?g2.agg.c:null,it=[],w=[];
+  it.push('<span>New <b>'+trLabel(t)+'</b>: '+nf0.format(num(t.qty))+' @ '+fmtPx(num(t.bp))+' = <b>'+fmtINR(c.invested,0)+'</b> + '+fmtINR(c.buyChg)+' charges</span>');
+  if(c.initRisk!==null)it.push('<span>Loss if '+trLabel(t)+'\u2019s SL hits <b class="neg">'+fmtINR(c.initRisk,0)+'</b> ('+pct(c.initRiskCap)+' of capital)</span>');
+  it.push('<span>Average buy <b>'+fmtPx(avgOld)+' \u2192 '+fmtPx(avgNew)+'</b> \u00b7 quantity <b>'+nf0.format(qOld)+' \u2192 '+nf0.format(qNew)+'</b></span>');
+  if(a2){it.push('<span>Position weight <b class="'+(a2.posPct>S.maxPosition?'neg':'')+'">'+pct(a?a.posPct:0,1)+' \u2192 '+pct(a2.posPct,1)+'</b> \u00b7 open risk <b>'+fmtINR(a?a.openRisk:0,0)+' \u2192 '+fmtINR(a2.openRisk,0)+'</b></span>');
+    it.push('<span>If all '+esc(plainSym(t))+' stops hit: <b class="'+tone(a2.lockedPnl)+'">'+fmtSigned(a2.lockedPnl,0)+'</b> ('+pct(P.cap?a2.capAtRisk/P.cap*100:null)+' capital at risk)</span>');}
+  it.push('<span>Portfolio heat <b class="'+(sim.snap.heat>S.maxHeat?'neg':'')+'">'+pct(P.heat)+' \u2192 '+pct(sim.snap.heat)+'</b> \u00b7 cash after <b>'+fmtINR(sim.snap.cash,0)+'</b></span>');
+  if(num(t.isl)===null)w.push('No initial stop-loss for this tranche: its risk can\u2019t be measured');else if(num(t.isl)>=num(t.bp))w.push('Initial SL must be below the buy price');
+  if(ok(c.initRiskCap)&&c.initRiskCap>S.maxRiskPerTrade)w.push('This tranche alone risks more than '+S.maxRiskPerTrade+'% (max qty '+c.maxQty+')');
+  if(a2&&P.cap&&a2.capAtRisk/P.cap*100>S.maxRiskPerTrade)w.push('The whole position could lose more than '+S.maxRiskPerTrade+'% of capital if all its stops hit');
+  if(a2&&a2.posPct>S.maxPosition)w.push('Position would exceed the '+S.maxPosition+'% size limit');
+  if(sim.snap.heat>S.maxHeat)w.push('Portfolio heat would exceed '+S.maxHeat+'%');
+  if(c.invested+c.buyChg>P.cash)w.push('Needs '+fmtINR(c.invested+c.buyChg,0)+'; free cash is '+fmtINR(P.cash,0));
+  if(a&&num(t.bp)<avgOld&&a.pnl<0)w.push('Averaging down into a losing position increases the amount at risk');
+  var good=a&&num(t.bp)>avgOld&&a.lockedPnl>0;
+  out.innerHTML=it.join('')+w.map(function(x){return '<span class="w">\u26a0 '+esc(x)+'</span>';}).join('')+(good?'<span class="g">\u2713 Pyramiding into a winner whose stops already lock profit</span>':'');
+}
+function atAdd(){var t=atTranche();if(!(num(t.qty)>0)){toast('Enter quantity');return;}if(!(num(t.bp)>0)){toast('Enter buy price');return;}
+  var bak=trSnap();state.trades.push(t);save();haptic();openEditor(t.id);toast(plainSym(t)+' '+trLabel(t)+' added','Undo',function(){trRestore(bak);});}
+
+/* ---------- SELL (choose tranches) ---------- */
+function openSell(pid){
+  var lots=openLotsOf(pid);if(!lots.length){toast('No open shares to sell');return;}var lead=lots[0];ui.sheetMode='sell';ui.editPid=pid;
+  var body='<div class="form-grid"><div class="fld"><label for="sl_px">Sell price</label><input id="sl_px" type="number" step="any" min="0" inputmode="decimal" value="'+esc(lead.cmp||'')+'"></div><div class="fld"><label for="sl_dt">Sell date</label><input id="sl_dt" type="date" value="'+todayISO()+'"></div></div>'+
+    '<div class="mg-h">Shares to sell from each tranche <span><button class="lnk" data-sh="sellall">All</button> <button class="lnk" data-sh="sellclr">Clear</button></span></div>'+
+    lots.map(function(t){var c=calc(t);return '<div class="srow"><div class="si"><b>'+trLabel(t)+'</b> '+nf0.format(num(t.qty))+' @ '+fmtPx(num(t.bp))+'<small>SL '+(ok(c.esl)?fmtPx(c.esl):'none')+(t.date?' \u00b7 '+fmtDate(t.date):'')+'</small></div><input data-sq="'+esc(t.id)+'" type="number" inputmode="numeric" min="0" step="1" placeholder="0"><button class="btn sm" data-sh="sqall" data-lot="'+esc(t.id)+'">All</button></div>';}).join('')+
+    '<div class="form-grid" style="margin-top:10px"><div class="fld full"><label for="sl_note">Reason (optional)</label><input id="sl_note" type="text" placeholder="e.g. Target 1 booked"></div></div><div class="qa-out" id="slOut"></div>';
+  openSheet('&#8675; Sell \u00b7 '+esc(plainSym(lead)),body,'<button class="btn" data-sh="back">&#8249; Back</button><button class="btn primary" data-sh="sellok">&#10003; Record sell</button>');slPreview();
+}
+function slSpec(){var px=num(($('sl_px')||{}).value),dt=($('sl_dt')||{}).value||todayISO(),list=[],warn=[];
+  document.querySelectorAll('#sheetBody [data-sq]').forEach(function(inp){var q=num(inp.value);if(!(q>0))return;var t=findTrade(inp.dataset.sq);if(!t)return;var mx=num(t.qty);if(q>mx){warn.push(trLabel(t)+' has only '+nf0.format(mx)+' shares; using '+nf0.format(mx));q=mx;}list.push({id:t.id,q:Math.floor(q),t:t});});
+  return {px:px,dt:dt,list:list,warn:warn,note:($('sl_note')||{}).value||''};}
+function slPreview(){
+  var out=$('slOut');if(!out)return;var sp=slSpec(),S=cfg(),P=portfolio(),g=P.posMap[ui.editPid];if(!g||!g.isOpen)return;
+  if(!sp.list.length){out.innerHTML='<span>Enter how many shares to sell in one or more tranches (or tap <b>All</b>).</span>';return;}
+  if(!(sp.px>0)){out.innerHTML='<span>Enter a sell price.</span>';return;}
+  var it=[],w=sp.warn.slice(),tot={q:0,chg:0,net:0,risk:0,riskOk:true};
+  sp.list.forEach(function(x,i){var c=calc(Object.assign({},x.t,{qty:String(x.q),exitPrice:String(sp.px),exitDate:sp.dt,noDP:i?'1':''}));tot.q+=x.q;tot.chg+=c.charges;tot.net+=c.pnl;if(c.initRisk)tot.risk+=c.initRisk;else tot.riskOk=false;
+    it.push('<span>'+trLabel(x.t)+': '+nf0.format(x.q)+' \u00d7 ('+fmtPx(sp.px)+' \u2212 '+fmtPx(num(x.t.bp))+') \u2192 <b class="'+tone(c.pnl)+'">'+fmtSigned(c.pnl,0)+'</b>'+(ok(c.r)?' \u00b7 '+fmtR(c.r):'')+'</span>');
+    var e=calc(x.t).esl;if(ok(e)&&sp.px<e)w.push(trLabel(x.t)+': price is below its stop-loss '+fmtPx(e));});
+  var sim=qaSim(function(tr){sellLots(tr,sp.list.map(function(i){return {id:i.id,q:i.q};}),sp.px,sp.dt,'');}),g2=sim.P.posMap[ui.editPid],a2=g2&&g2.isOpen?g2.agg:null;
+  it.push('<span>Selling <b>'+nf0.format(tot.q)+'</b> of '+nf0.format(g.agg.c.qty)+' shares \u00b7 net booked <b class="'+tone(tot.net)+'">'+fmtSigned(tot.net)+'</b> after '+fmtINR(tot.chg)+' charges'+(tot.riskOk&&tot.risk?' ('+fmtR(tot.net/tot.risk)+')':'')+'</span>');
+  if(a2)it.push('<span>Left: <b>'+nf0.format(a2.c.qty)+'</b> @ avg '+fmtPx(num(a2.t.bp))+' \u00b7 open risk <b>'+fmtINR(a2.c.openRisk,0)+'</b> \u00b7 if all SLs hit <b class="'+tone(a2.c.lockedPnl)+'">'+fmtSigned(a2.c.lockedPnl,0)+'</b></span>');
+  else it.push('<span class="g">\u2713 Position fully closed</span>');
+  it.push('<span>Portfolio heat <b>'+pct(P.heat)+' \u2192 '+pct(sim.snap.heat)+'</b> \u00b7 cash <b>'+fmtINR(P.cash,0)+' \u2192 '+fmtINR(sim.snap.cash,0)+'</b></span>');
+  var kept=openLotsOf(ui.editPid).filter(function(t){var s=sp.list.filter(function(i){return i.id===t.id;})[0];return !s||s.q<num(t.qty);});
+  var soldSL=sp.list.map(function(i){return calc(i.t).esl;}).filter(ok),keptSL=kept.map(function(t){return calc(t).esl;}).filter(ok);
+  if(soldSL.length&&keptSL.length&&Math.min.apply(null,keptSL)<Math.min.apply(null,soldSL)-0.005)w.push('You keep a tranche with a lower stop ('+fmtPx(Math.min.apply(null,keptSL))+') than the ones you sell. Selling the weakest-stop tranche first cuts more risk.');
+  out.innerHTML=it.join('')+w.map(function(x){return '<span class="w">\u26a0 '+esc(x)+'</span>';}).join('');
+}
+function slDo(){var sp=slSpec();if(!sp.list.length){toast('Enter shares to sell');return;}if(!(sp.px>0)){toast('Enter a sell price');return;}
+  var bak=trSnap(),pid=ui.editPid,n=sum(sp.list,function(i){return i.q;});sellLots(state.trades,sp.list.map(function(i){return {id:i.id,q:i.q};}),round2(sp.px),sp.dt,sp.note);save();haptic();
+  var lead=lotsOf(pid)[0];openEditor(lead.id);toast(nf0.format(n)+' '+plainSym(lead)+' sold @ '+fmtPx(sp.px),'Undo',function(){trRestore(bak);});}
 
 /* ---------- shared UI helpers (v6) ---------- */
 function secH(icon,title,sub){return '<div class="sec-h"><span class="ic">'+icon+'</span><div><b>'+title+'</b>'+(sub?'<small>'+sub+'</small>':'')+'</div></div>';}
@@ -2088,7 +2391,7 @@ function renderHome(){
   h+='<div class="hero"><div class="hero-top"><span class="hero-l">Account value'+(S.includeCharges?' \u00b7 net of charges':'')+'</span><span class="hero-g">'+greet+(S.owner?', '+esc(S.owner.split(' ')[0]):'')+'</span></div><div class="hero-v">'+fmtINR(P.equity)+'</div><div class="hero-s '+tone(tot)+'">'+fmtSigned(tot)+' &nbsp;('+spct(P.equityRet)+' on capital)</div>'+
      '<div class="hero-row"><div><span>Capital</span><b>'+fmtINR(P.cap,0)+'</b></div><div><span>Invested</span><b>'+fmtINR(P.invested,0)+'</b></div><div><span>Free cash</span><b class="'+(P.cashPct<S.minCash?'amber':'')+'">'+fmtINR(P.cash,0)+'</b></div></div></div>';
   h+='<div class="modes">'+
-    '<button class="mode live" data-goto="live"><span class="go">Live &#8250;</span><div class="mh"><span>&#128994; Open trades</span><small>Analysis while trades run</small></div><div class="mv '+tone(P.unreal)+'">'+fmtSigned(P.unreal,0)+'</div><div class="ms">'+P.open.length+' open \u00b7 heat <b class="'+heatCls(P)+'">'+pct(P.heat,1)+'</b></div><div class="ms">At risk '+fmtINR(P.capAtRisk,0)+' \u00b7 locked '+fmtINR(P.locked,0)+'</div></button>'+
+    '<button class="mode live" data-goto="live"><span class="go">Live &#8250;</span><div class="mh"><span>&#128994; Open trades</span><small>Analysis while trades run</small></div><div class="mv '+tone(P.unreal)+'">'+fmtSigned(P.unreal,0)+'</div><div class="ms">'+P.nPos+' open \u00b7 heat <b class="'+heatCls(P)+'">'+pct(P.heat,1)+'</b></div><div class="ms">At risk '+fmtINR(P.capAtRisk,0)+' \u00b7 locked '+fmtINR(P.locked,0)+'</div></button>'+
     '<button class="mode rev" data-goto="review"><span class="go">Review &#8250;</span><div class="mh"><span>&#128216; Closed trades</span><small>Post-trade analysis</small></div><div class="mv '+tone(P.realised)+'">'+fmtSigned(P.realised,0)+'</div><div class="ms">'+pf.n+' closed \u00b7 win '+(pf.n?pct(pf.winRate,0):'\u2014')+'</div><div class="ms">PF '+fmtPF(pf.pf)+' \u00b7 avg '+fmtR(pf.avgR)+'</div></button></div>';
   h+='<div class="quick"><button data-ga="add"><i>&#65291;</i>New trade</button><button data-more="sizer"><i>&#128208;</i>Size a trade</button><button data-ga="ask"><i>&#128172;</i>Ask Kavach</button><button data-ga="backup"><i>&#128228;</i>Backup</button></div>';
   h+='<div class="card"><div class="card-h"><h3>&#128737; Risk Health</h3>'+pill(RS.label)+'</div><div class="score-wrap"><div class="score-ring">'+ring(RS.score,RS.cls)+'<div class="c"><div><div class="n">'+RS.score+'</div><div class="t">of 100</div></div></div></div><div class="meters">'+
@@ -2096,8 +2399,8 @@ function renderHome(){
      (RS.why.length?'<div class="why">'+RS.why.map(function(w){return '<span>'+esc(w)+'</span>';}).join('')+'</div>':'')+'</div>';
   var top=sug.filter(function(s){return s.level==='critical'||s.level==='warning';}).slice(0,3);
   h+='<div class="card"><div class="card-h"><h3>&#9889; Needs your attention</h3><button class="lnk" data-goto="live" data-lseg="act">All actions &#8250;</button></div>'+(top.length?top.map(sgHTML).join(''):'<div class="empty">&#9989; No critical issues. You are within your risk rules.</div>')+'</div>';
-  if(P.open.length)h+='<div class="card"><div class="card-h"><h3>&#128994; Open positions</h3><button class="lnk" data-goto="trades">Trade book &#8250;</button></div>'+
-    P.open.slice().sort(function(a,b){return b.c.openRisk-a.c.openRisk;}).slice(0,6).map(function(x){var c=x.c;return '<div class="mrow tap" data-open="'+esc(x.t.id)+'"><div><b>'+esc(symOf(x.t))+'</b> '+pill(c.status)+'<small>Risk '+fmtINR(c.openRisk,0)+' \u00b7 if SL hit '+fmtSigned(c.lockedPnl,0)+'</small></div><div class="r"><b class="'+tone(c.pnl)+'">'+fmtSigned(c.pnl,0)+'</b><small>'+spct(c.pnlPct)+'</small></div></div>';}).join('')+'</div>';
+  if(P.nPos)h+='<div class="card"><div class="card-h"><h3>&#128994; Open positions</h3><button class="lnk" data-goto="trades">Trade book &#8250;</button></div>'+
+    P.openPos.slice().sort(function(a,b){return b.c.openRisk-a.c.openRisk;}).slice(0,6).map(function(x){var c=x.c;return '<div class="mrow tap" data-open="'+esc(x.t.id)+'"><div><b>'+esc(symOf(x.t))+'</b> '+pill(c.status)+'<small>Risk '+fmtINR(c.openRisk,0)+' \u00b7 if SL hit '+fmtSigned(c.lockedPnl,0)+'</small></div><div class="r"><b class="'+tone(c.pnl)+'">'+fmtSigned(c.pnl,0)+'</b><small>'+spct(c.pnlPct)+'</small></div></div>';}).join('')+'</div>';
   var rec=anClosedSorted(P).slice(-4).reverse();
   if(rec.length)h+='<div class="card"><div class="card-h"><h3>&#128216; Recently closed</h3><button class="lnk" data-goto="review">Review &#8250;</button></div>'+rec.map(function(x){return '<div class="mrow tap" data-open="'+esc(x.t.id)+'"><div><b>'+esc(symOf(x.t))+'</b> <span class="muted" style="font-size:12px">'+fmtDate(x.t.exitDate)+'</span><small>'+[x.t.setup,x.t.market].filter(function(v){return String(v||'').trim();}).map(esc).join(' \u00b7 ')+(ok(x.c.days)?' \u00b7 '+x.c.days+'d':'')+'</small></div><div class="r"><b class="'+tone(x.c.pnl)+'">'+fmtSigned(x.c.pnl,0)+'</b><small>'+fmtR(x.c.r)+'</small></div></div>';}).join('')+'</div>';
   el.innerHTML=h;updateChrome(P);
@@ -2106,8 +2409,8 @@ function renderHome(){
 /* ---------- LIVE: open-trade analysis ---------- */
 var LIVE_SEGS=[['risk','&#128737; Risk'],['pos','&#128202; Positions'],['expo','&#129513; Exposure'],['stress','&#127786; Stress test'],['act','&#9889; Actions']];
 function renderLive(){
-  var P=portfolio(),el=$('live'),h=banner('live','&#128994;','Open Trade Analysis','What is at stake right now: risk, positions, exposure and what-if scenarios for your open trades.');
-  if(!P.open.length){el.innerHTML=h+emptyCard('No open positions right now. Live analysis appears as soon as you have an open trade.',[['&#65291; Add trade','add'],['&#128216; Post-trade review','review','']]);updateChrome(P);return;}
+  var P=portfolio(),el=$('live'),h=banner('live','&#128994;','Open Trade Analysis','What is at stake right now: risk, positions, exposure and what-if scenarios for your open trades. Tranches show as T1, T2\u2026');
+  if(!P.nPos){el.innerHTML=h+emptyCard('No open positions right now. Live analysis appears as soon as you have an open trade.',[['&#65291; Add trade','add'],['&#128216; Post-trade review','review','']]);updateChrome(P);return;}
   h+=subnav(LIVE_SEGS,ui.liveSeg,'data-lseg','live');
   var f={risk:liveRisk,pos:livePos,expo:liveExpo,stress:liveStress,act:liveAct}[ui.liveSeg]||liveRisk;
   el.innerHTML=h+f(P);updateChrome(P);
@@ -2135,7 +2438,7 @@ function liveRisk(P){
   return h;
 }
 function livePos(P){
-  var S=P.S,h='',op=P.open,rs=op.filter(function(x){return ok(x.c.r);}).map(function(x){return x.c.r;}),ds=op.filter(function(x){return ok(x.c.days);}).map(function(x){return x.c.days;});
+  var S=P.S,h='',op=P.openPos,rs=op.filter(function(x){return ok(x.c.r);}).map(function(x){return x.c.r;}),ds=op.filter(function(x){return ok(x.c.days);}).map(function(x){return x.c.days;});
   var best=op.slice().sort(function(a,b){return b.c.pnl-a.c.pnl;})[0],worst=op.slice().sort(function(a,b){return a.c.pnl-b.c.pnl;})[0];
   h+=secH('&#128176;','Position performance','Unrealised results of open trades');
   h+='<div class="kpi-grid">'+
@@ -2146,17 +2449,17 @@ function livePos(P){
     kpi('Best Open',best?esc(symOf(best.t)):'\u2014',best?fmtSigned(best.c.pnl,0)+' ('+spct(best.c.pnlPct)+')':'','var(--green)')+
     kpi('Weakest Open',worst?esc(symOf(worst.t)):'\u2014',worst?fmtSigned(worst.c.pnl,0)+' ('+spct(worst.c.pnlPct)+')':'','var(--red)')+'</div>';
   h+='<div class="card"><div class="card-h"><h3>P&amp;L by stock</h3></div>'+divergingBars(op.slice().sort(function(a,b){return b.c.pnl-a.c.pnl;}).map(function(x){return {label:symOf(x.t),value:x.c.pnl,sub:spct(x.c.pnlPct)};}),function(v){return fmtSigned(v,0);})+'</div>';
-  h+='<div class="card"><div class="card-h"><h3>R-multiple: now vs locked by stop</h3></div>'+rowsList(op,function(x){var c=x.c;return '<div class="mrow"><div><b>'+esc(symOf(x.t))+'</b><small>'+(ok(c.initRisk)?'1R = '+fmtINR(c.initRisk,0):'No initial SL recorded')+'</small></div><div class="r"><b class="'+tone(c.r)+'">'+fmtR(c.r)+'</b><small>locked '+fmtR(c.rLocked)+'</small></div></div>';})+'<p class="hint">Locked R is what the current stop guarantees. Positive locked R = a stop-out still ends in profit.</p></div>';
+  h+='<div class="card"><div class="card-h"><h3>R-multiple: now vs locked by stop</h3><span class="muted" style="font-size:12px">per tranche</span></div>'+rowsList(P.open,function(x){var c=x.c;return '<div class="mrow"><div><b>'+esc(symOf(x.t))+'</b><small>'+(ok(c.initRisk)?'1R = '+fmtINR(c.initRisk,0):'No initial SL recorded')+'</small></div><div class="r"><b class="'+tone(c.r)+'">'+fmtR(c.r)+'</b><small>locked '+fmtR(c.rLocked)+'</small></div></div>';})+'<p class="hint">Locked R is what the current stop guarantees. Positive locked R = a stop-out still ends in profit.</p></div>';
   var tg=op.filter(function(x){return num(x.t.target)!==null&&num(x.t.target)>num(x.t.bp);});
   h+='<div class="card"><div class="card-h"><h3>&#127919; Target progress</h3><span class="muted" style="font-size:12px">buy \u2192 target</span></div>'+rowsList(tg,function(x){var bp=num(x.t.bp),t=num(x.t.target),c=num(x.t.cmp),p=(c-bp)/(t-bp)*100;return '<div class="prow"><div class="t"><b>'+esc(symOf(x.t))+'</b><span><b class="'+(p>=100?'pos':'')+'">'+(p>=100?'Target hit':pct(Math.max(p,0),0))+'</b> <small>'+fmtPx(c)+' / '+fmtPx(t)+'</small></span></div>'+pbar(p,p>=100?'var(--green)':'var(--accent)')+'</div>';},'No targets recorded. Add a Target to each trade to track progress.')+
     (op.length>tg.length&&tg.length?'<p class="hint">'+(op.length-tg.length)+' position(s) have no target.</p>':'')+'</div>';
   var gb=op.filter(function(x){return ok(x.c.giveback);}).sort(function(a,b){return b.c.giveback-a.c.giveback;});
   h+='<div class="card"><div class="card-h"><h3>Profit give-back if stopped</h3><span class="muted" style="font-size:12px">alert \u2265 '+S.givebackAlert+'%</span></div>'+rowsList(gb,function(x){var g=x.c.giveback,col=g>=100?'var(--red)':g>=S.givebackAlert?'var(--amber)':'var(--green)';return '<div class="prow"><div class="t"><b>'+esc(symOf(x.t))+'</b><span><b style="color:'+col+'">'+pct(g,0)+'</b> <small>of '+fmtSigned(x.c.pnl,0)+' open profit</small></span></div>'+pbar(g,col)+'</div>';},'No position is in profit yet.')+'<p class="hint">Above 100% means a stop-out also loses original capital. Trail the stop to reduce it.</p></div>';
-  h+='<div class="card"><div class="card-h"><h3>&#9203; Position ageing</h3></div>'+rowsList(op.filter(function(x){return ok(x.c.days);}).sort(function(a,b){return b.c.days-a.c.days;}),function(x){var stale=x.c.days>=45&&Math.abs(x.c.pnlPct)<3;return '<div class="mrow"><div><b>'+esc(symOf(x.t))+'</b> '+(stale?'<span class="pill p-amber">Stale</span>':'')+'<small>Bought '+fmtDate(x.t.date)+'</small></div><div class="r"><b>'+x.c.days+' days</b><small class="'+tone(x.c.pnl)+'">'+spct(x.c.pnlPct)+'</small></div></div>';},'Add trade dates to see ageing.')+'<p class="hint">\u201cStale\u201d = held 45+ days with less than 3% move: capital tied up without progress.</p></div>';
+  h+='<div class="card"><div class="card-h"><h3>&#9203; Position ageing</h3><span class="muted" style="font-size:12px">per tranche</span></div>'+rowsList(P.open.filter(function(x){return ok(x.c.days);}).sort(function(a,b){return b.c.days-a.c.days;}),function(x){var stale=x.c.days>=45&&Math.abs(x.c.pnlPct)<3;return '<div class="mrow"><div><b>'+esc(symOf(x.t))+'</b> '+(stale?'<span class="pill p-amber">Stale</span>':'')+'<small>Bought '+fmtDate(x.t.date)+'</small></div><div class="r"><b>'+x.c.days+' days</b><small class="'+tone(x.c.pnl)+'">'+spct(x.c.pnlPct)+'</small></div></div>';},'Add trade dates to see ageing.')+'<p class="hint">\u201cStale\u201d = held 45+ days with less than 3% move: capital tied up without progress.</p></div>';
   return h;
 }
 function liveExpo(P){
-  var S=P.S,h='',op=P.open.slice().sort(function(a,b){return b.c.value-a.c.value;}),top3=op.slice(0,3).reduce(function(s,x){return s+x.c.value;},0);
+  var S=P.S,h='',op=P.openPos.slice().sort(function(a,b){return b.c.value-a.c.value;}),top3=op.slice(0,3).reduce(function(s,x){return s+x.c.value;},0);
   h+=secH('&#129513;','Capital deployment','Where your money is right now');
   h+='<div class="kpi-grid">'+
     kpi('Deployed',pct(P.deployed,1),fmtINR(P.invested,0)+' invested','#06b6d4')+
@@ -2190,14 +2493,14 @@ function liveStress(P){
   h+='<div class="card">'+divergingBars(list.map(function(x){return {label:symOf(x.t),value:x.c.lockedPnl,sub:x.c.noSL?'no SL':'SL '+fmtPx(x.c.esl)};}),function(v){return fmtSigned(v,0);})+'<p class="hint">Green = profit kept even if stopped out. Red = capital lost.</p></div>';
   var tg=P.open.filter(function(x){return num(x.t.target)!==null;});
   if(tg.length){var today=todayISO(),sumT=tg.reduce(function(s,x){return s+calc(Object.assign({},x.t,{exitPrice:x.t.target,exitDate:today})).pnl;},0);
-    h+=secH('&#127919;','Best case: every target hit',tg.length+' of '+P.open.length+' positions have a target');
+    h+=secH('&#127919;','Best case: every target hit',P.openPos.filter(function(a){return num(a.t.target)!==null;}).length+' of '+P.openPos.length+' positions have a target');
     h+='<div class="kpi-grid">'+kpi('Profit at Targets',fmtSigned(sumT,0),'net of charges','var(--green)','pos')+kpi('Upside vs Now',fmtSigned(sumT-tg.reduce(function(s,x){return s+x.c.pnl;},0),0),'still to gain on these','#06b6d4')+'</div>';}
   return h;
 }
 function liveAct(P){
   var S=P.S,plan=actionPlan(P),sug=buildSuggestions(P,plan),h='',cnt={critical:0,warning:0,info:0,good:0};sug.forEach(function(s){cnt[s.level]++;});
   var topRisk=P.open.slice().sort(function(a,b){return b.c.openRisk-a.c.openRisk;})[0];
-  h+='<div class="summary-box">Open risk <b>'+fmtINR(P.openRisk)+'</b> (<b>'+pct(P.heat)+'</b> of capital) across <b>'+P.open.length+'</b> positions. If every stop is hit, the account goes to <b>'+fmtINR(P.worst)+'</b> ('+spct(P.worstPct)+' vs capital)'+
+  h+='<div class="summary-box">Open risk <b>'+fmtINR(P.openRisk)+'</b> (<b>'+pct(P.heat)+'</b> of capital) across <b>'+P.nPos+'</b> positions. If every stop is hit, the account goes to <b>'+fmtINR(P.worst)+'</b> ('+spct(P.worstPct)+' vs capital)'+
     (P.worstPct>=0?', still in profit.':', a capital loss of <b class="neg">'+fmtINR(P.cap-P.worst)+'</b>.')+(topRisk?' Biggest contributor: <b>'+esc(symOf(topRisk.t))+'</b> ('+pct(P.openRisk?topRisk.c.openRisk/P.openRisk*100:0,0)+' of open risk).':'')+'</div>';
   var fl=[['all','All'],['critical','Critical'],['warning','Warnings'],['info','Info'],['good','Positive']];
   h+='<div class="chips" style="margin-bottom:10px">'+fl.map(function(f){return '<span class="chip'+(ui.suggFilter===f[0]?' on':'')+'" data-sf="'+f[0]+'">'+f[1]+' '+(f[0]==='all'?sug.length:cnt[f[0]])+'</span>';}).join('')+'</div>';
@@ -2316,10 +2619,10 @@ function revCost(P){
   var S=P.S,cp=P.chgParts,h='',gp=P.grossAll;
   h+=secH('&#128176;','Brokerage &amp; taxes','What trading costs you (Zerodha rates)');
   var cseg=[{label:'STT',value:cp.stt,color:'#f43f5e'},{label:'Stamp duty',value:cp.stamp,color:'#f59e0b'},{label:'DP charges',value:cp.dp,color:'#8b5cf6'},{label:'Exchange txn',value:cp.txn,color:'#06b6d4'},{label:'GST',value:cp.gst,color:'#22c55e'},{label:'Brokerage',value:cp.brok,color:'#4f8cff'},{label:'SEBI fee',value:cp.sebi,color:'#64748b'}];
-  h+='<div class="kpi-grid">'+kpi('Total Charges',fmtINR(P.chargesTotal,0),'paid + estimated exit','#f97316')+kpi('Closed Trades Paid',fmtINR(P.chargesClosed,0),P.closed.length+' trades','#f59e0b')+kpi('% of Gross Profit',gp>0?pct(P.chargesTotal/gp*100,1):'\u2014','gross '+fmtSigned(gp,0),'#ec4899')+kpi('Avg per Closed Trade',P.closed.length?fmtINR(P.chargesClosed/P.closed.length,0):'\u2014',S.includeCharges?'deducted from P&L':'not deducted','#64748b')+'</div>';
+  h+='<div class="kpi-grid">'+kpi('Total Charges',fmtINR(P.chargesTotal,0),'paid + estimated exit','#f97316')+kpi('Paid on Sells',fmtINR(P.chargesClosed,0),P.closedLots.length+' sell'+(P.closedLots.length===1?'':'s')+' incl. partial','#f59e0b')+kpi('% of Gross Profit',gp>0?pct(P.chargesTotal/gp*100,1):'\u2014','gross '+fmtSigned(gp,0),'#ec4899')+kpi('Avg per Closed Position',P.closed.length?fmtINR(sum(P.closed,function(x){return x.c.charges;})/P.closed.length,0):'\u2014',S.includeCharges?'deducted from P&L':'not deducted','#64748b')+'</div>';
   h+='<div class="card"><div class="card-h"><h3>Where the charges go</h3>'+(S.includeCharges?'<span class="pill p-green">Deducted</span>':'<span class="pill p-muted">Not deducted</span>')+'</div>'+donut(cseg,fmtCompact(P.chargesTotal),'charges')+'</div>';
   var mr=anMonthRows(P);if(mr.length)h+='<div class="card"><div class="card-h"><h3>Charges by month</h3></div>'+stackedBars(mr.map(function(g){return {label:monthLabel(g.key),sub:g.n+' trades',parts:[{label:'Charges',value:g.charges,color:'#f97316'}]};}))+'</div>';
-  h+='<div class="card"><div class="card-h"><h3>Cost &amp; break-even per trade</h3></div>'+P.open.concat(P.closed).map(function(x){var c=x.c;return '<div class="mrow tap" data-open="'+esc(x.t.id)+'"><div><b>'+esc(symOf(x.t))+'</b> <span class="muted" style="font-size:12px">'+c.prod+(c.closed?' \u00b7 closed':' \u00b7 open')+'</span><small>Break-even '+fmtPx(c.be)+' \u00b7 cost '+pct(c.costPct,2)+'</small></div><div class="r"><b class="amber">'+fmtINR(c.charges)+'</b><small>Net '+fmtSigned(c.netPnl,0)+'</small></div></div>';}).join('')+
+  h+='<div class="card"><div class="card-h"><h3>Cost &amp; break-even per tranche</h3></div>'+P.open.concat(P.closedLots).map(function(x){var c=x.c;return '<div class="mrow tap" data-open="'+esc(x.t.id)+'"><div><b>'+esc(symOf(x.t))+'</b> <span class="muted" style="font-size:12px">'+c.prod+(c.closed?' \u00b7 closed':' \u00b7 open')+'</span><small>Break-even '+fmtPx(c.be)+' \u00b7 cost '+pct(c.costPct,2)+'</small></div><div class="r"><b class="amber">'+fmtINR(c.charges)+'</b><small>Net '+fmtSigned(c.netPnl,0)+'</small></div></div>';}).join('')+
     '<p class="hint">Delivery: buy \u2248 '+pct(chg('buy',1e5,'CNC','NSE',S).total/1000,4)+' \u00b7 sell \u2248 '+pct((chg('sell',1e5,'CNC','NSE',S).total-S.dp)/1000,4)+' + \u20b9'+S.dp.toFixed(2)+' DP per stock. Open trades: sell side estimated at CMP.</p></div>';
   return h;
 }
@@ -2354,6 +2657,9 @@ function renderSettings(){
 var GLOSSARY=[
   ['Open Trade Analysis (Live)','Everything about positions you still hold: risk, P&L, exposure, stress tests and actions.'],
   ['Post-Trade Analysis (Review)','Everything learnt from closed trades: results, calendar, edge by tag, discipline, costs and insights.'],
+  ['Tranche (T1, T2\u2026)','Each separate buy of the same stock. A tranche keeps its own date, quantity, buy price, initial SL and trailing SL. All tranches together form one position.'],
+  ['Average buy price','Total invested \u00f7 shares held, like Kite holdings. Risk, R and stop checks are still calculated per tranche with its own stop.'],
+  ['Partial sell','Selling some shares from the tranches you choose. The sold part is booked as realised P&L right away (DP charge once per sell); the rest keeps its stops. Review counts the position as one trade once it is fully closed.'],
   ['Effective SL','Trailing SL if entered, otherwise Initial SL. All open-risk numbers use it.'],
   ['Open Risk / Portfolio Heat','(CMP \u2212 SL) \u00d7 Qty, net of charges: what you give back if stops are hit. Heat = total open risk \u00f7 capital.'],
   ['P&L if SL Hit','(SL \u2212 Buy) \u00d7 Qty \u2212 charges. Positive = profit locked, negative = capital at risk.'],
@@ -2378,7 +2684,7 @@ function renderHelp(){
     '<div class="card"><div class="card-h"><h3>&#129517; How the app is organised</h3></div>'+
     '<div class="mapi"><b>&#127968; Home</b><span>Command centre: account value, Live vs Review summary, risk health, what needs attention.</span></div>'+
     '<div class="mapi"><b>&#128994; Live \u00b7 Open trade analysis</b><span>Risk \u00b7 Positions \u00b7 Exposure \u00b7 Stress test \u00b7 Actions.</span></div>'+
-    '<div class="mapi"><b>&#128203; Trades \u00b7 Trade book</b><span>Every trade as a card: update CMP and trailing SL, tap for full details.</span></div>'+
+    '<div class="mapi"><b>&#128203; Trades \u00b7 Trade book</b><span>Every position as a card with its tranches: update CMP and each tranche\u2019s trailing SL, add tranches, sell from chosen tranches.</span></div>'+
     '<div class="mapi"><b>&#128216; Review \u00b7 Post-trade analysis</b><span>Summary \u00b7 Calendar \u00b7 Edge \u00b7 Discipline \u00b7 Costs \u00b7 Insights.</span></div>'+
     '<div class="mapi"><b>&#128172; Ask Kavach</b><span>Ask questions in plain English, e.g. \u201cIf I sell ZETWERK at 210, what is the impact?\u201d</span></div></div>'+
     '<div class="card"><div class="card-h"><h3>&#128640; Daily routine</h3></div><ol class="steps">'+
@@ -2386,7 +2692,8 @@ function renderHelp(){
     '<li><b>Live \u2192 Risk:</b> check heat, capital at risk and stops close to the price.</li>'+
     '<li><b>Live \u2192 Actions:</b> follow the rule-based fixes; use <b>Stress test</b> before adding risk.</li>'+
     '<li>Before a new buy: <b>More \u2192 Position sizer</b>, then <b>Add to Trades</b>.</li>'+
-    '<li>When you sell: open the trade \u2192 <b>Close at CMP</b> (or enter the Exit price).</li>'+
+    '<li>Bought more of a stock you hold? Tap <b>\uff0b Add tranche</b> on its card and give that tranche its own stop-loss.</li>'+
+    '<li>Sold part of a position? Tap <b>\u21e3 Sell</b>, enter the price and how many shares come from each tranche. Use <b>Close all at CMP</b> to exit fully.</li>'+
     '<li>Tag every trade with <b>Sector, Setup and Market condition</b> and write a one-line lesson in Notes.</li>'+
     '<li>Weekly: <b>Review</b> \u2192 Summary, Edge and Discipline; then <b>Settings \u2192 Share backup</b>.</li></ol></div>'+
     '<div class="card"><div class="card-h"><h3>&#128214; Glossary</h3></div>'+GLOSSARY.map(function(g){return '<div class="gl-i"><b>'+g[0]+'</b><span>'+g[1]+'</span></div>';}).join('')+'</div>'+
@@ -2427,11 +2734,13 @@ function qaField(f){var id='qa_'+f[0],lab='<label for="'+id+'">'+f[1]+(f[3]?' <s
   if(f[2]==='select')return '<div class="'+cls+'">'+lab+'<select id="'+id+'">'+selOpts(f[0],f[0]==='product'?'CNC':'NSE')+'</select></div>';
   if(f[2]==='textarea')return '<div class="'+cls+'">'+lab+'<textarea id="'+id+'" rows="2" placeholder="'+esc(f[4]||'')+'"></textarea></div>';
   return '<div class="'+cls+'">'+lab+'<input id="'+id+'" type="'+f[2]+'"'+(/^(sector|setup|market)$/.test(f[0])?' list="dl_'+f[0]+'" autocomplete="off"':'')+(f[2]==='number'?' step="any" min="0" inputmode="decimal"':'')+(f[0]==='symbol'?' autocapitalize="characters" autocomplete="off"':'')+' placeholder="'+esc(f[4]||'')+'"'+(f[0]==='date'?' value="'+todayISO()+'"':'')+'></div>';}
-function openNew(){ui.sheetMode='new';openSheet('&#65291; New Trade','<div class="form-grid">'+QA_FIELDS.map(qaField).join('')+'</div><div class="qa-out" id="qaOut"></div>','<button class="btn" data-sh="cancel">Cancel</button><button class="btn primary" data-sh="add">&#10003; Add Trade</button>');qaPreview();}
+function openNew(){ui.sheetMode='new';openSheet('&#65291; New Trade','<div class="form-grid">'+QA_FIELDS.map(qaField).join('')+'</div><label class="toggle join-box" id="qaJoinBox" hidden><input type="checkbox" id="qa_join" checked><span class="tg"></span><span id="qaJoinTxt"></span></label><div class="qa-out" id="qaOut"></div>','<button class="btn" data-sh="cancel">Cancel</button><button class="btn primary" data-sh="add">&#10003; Add Trade</button>');qaPreview();}
 function qaTrade(){var t=blankTrade();QA_FIELDS.forEach(function(f){var e=$('qa_'+f[0]);if(e&&e.value!==undefined)t[f[0]]=e.value;});t.symbol=String(t.symbol||'').trim().toUpperCase();if(!t.cmp)t.cmp=t.bp;if(!t.product)t.product='CNC';if(!t.exchange)t.exchange='NSE';return t;}
 function qaPreview(){
   var out=$('qaOut');if(!out)return;
-  var t=qaTrade(),S=cfg(),P=portfolio(),c=calc(t),it=[],w=[];
+  var t=qaTrade(),S=cfg(),P=portfolio(),c=calc(t),it=[],w=[],jb=$('qaJoinBox'),jp=openPosFor(t.symbol),JP=jp?P.posMap[jp]:null,join=!!(JP&&JP.agg&&$('qa_join')&&$('qa_join').checked);
+  if(jb){jb.hidden=!(JP&&JP.agg);if(JP&&JP.agg)$('qaJoinTxt').innerHTML='Add as <b>T'+nextTr(jp)+'</b> to your open <b>'+esc(plainSym(JP.agg.t))+'</b> position ('+nf0.format(JP.agg.c.qty)+' @ avg '+fmtPx(num(JP.agg.t.bp))+'). This tranche keeps its own stop-loss.';}
+  if(join&&c.valid){var qo=JP.agg.c.qty,io=JP.agg.c.invested;it.push('<span>Average buy <b>'+fmtPx(io/qo)+' \u2192 '+fmtPx((io+c.invested)/(qo+num(t.qty)))+'</b></span>');if(P.cap&&(JP.agg.c.value+c.invested)/P.cap*100>S.maxPosition)w.push('Combined position would exceed the '+S.maxPosition+'% size limit');}
   if(!c.valid){out.innerHTML='<span>Enter <b>Quantity</b> and <b>Buy price</b> for a live risk check.</span>';return;}
   it.push('<span>Invested <b>'+fmtINR(c.invested,0)+'</b> ('+pct(S.capital?c.invested/S.capital*100:null,1)+')</span>');
   it.push('<span>Buy charges <b>'+fmtINR(c.buyChg)+'</b></span>');
@@ -2455,6 +2764,8 @@ function qaAdd(){
   if(!t.symbol)return need('symbol','Enter a symbol');
   if(!(num(t.qty)>0))return need('qty','Enter quantity');
   if(!(num(t.bp)>0))return need('bp','Enter buy price');
+  var jp=openPosFor(t.symbol),jc=$('qa_join');
+  if(jp&&jc&&jc.checked){var ld=openLotsOf(jp)[0];t.pid=jp;t.tr=String(nextTr(jp));['sector','setup','market','target'].forEach(function(k){if(!String(t[k]||'').trim())t[k]=ld[k]||'';});t.product=ld.product;t.exchange=ld.exchange;if(num(($('qa_cmp')||{}).value)!==null)openLotsOf(jp).forEach(function(o){o.cmp=t.cmp;});else t.cmp=ld.cmp||t.cmp;}else{t.pid=t.id;t.tr='1';}
   state.trades.unshift(t);save();haptic();
   ui.filter='all';ui.search='';var s=$('search');if(s)s.value='';syncChips();
   closeSheet();showTab('trades');
@@ -2475,18 +2786,6 @@ function metricsHTML(t){
   if(c.open&&!c.noSL)h+=ladder(t,c);
   return h+groups.map(function(g){return '<div class="mgroup"><div class="mg-h">'+g[1]+'</div><div class="kv">'+COLS.filter(function(col){return col.calc&&col.g===g[0];}).map(function(col){var r=col.calc(c,t,S);return '<div><span>'+esc(colLabel(col,S))+'</span><b class="'+(r.cls||'')+'">'+r.h+'</b></div>';}).join('')+'</div></div>';}).join('');
 }
-function editorFoot(t){var closed=num(t.exitPrice)!==null;return '<button class="btn" data-sh="close">'+(closed?'&#8634; Reopen':'&#10003; Close at CMP')+'</button><button class="btn" data-sh="dup">&#10697; Duplicate</button><button class="btn danger" data-sh="del">&#128465; Delete</button><button class="btn primary" data-sh="done">Done</button>';}
-function openEditor(id){
-  var t=findTrade(id);if(!t)return;ui.sheetMode='edit';ui.editId=id;var v=validate(t);
-  openSheet(esc(symOf(t)),'<div class="form-grid">'+ED_FIELDS.map(function(f){return edField(f,t,v);}).join('')+'</div><div id="edMetrics">'+metricsHTML(t)+'</div>',editorFoot(t));
-}
-function refreshEditor(t){
-  var v=validate(t);
-  ED_FIELDS.forEach(function(f){var box=document.querySelector('#sheetBody [data-f="'+f[0]+'"]');if(!box)return;var inp=box.querySelector('input');if(inp)inp.className=v[f[0]]?v[f[0]][0]:'';var m=box.querySelector('.msg');if(m){m.textContent=v[f[0]]?v[f[0]][1]:'';m.className='msg '+(v[f[0]]?(v[f[0]][0]==='bad'?'neg':'amber'):'');}});
-  $('edMetrics').innerHTML=metricsHTML(t);$('sheetTitle').textContent=symOf(t);
-}
-
-/* ---------- data actions ---------- */
 function shareBackup(){
   var name='trading_journal_backup_'+todayISO()+'.json',data=JSON.stringify(state,null,2);
   try{var file=new File([data],name,{type:'application/json'});
@@ -2509,40 +2808,58 @@ function init(){
   $('bnav').addEventListener('click',function(e){var b=e.target.closest('button[data-tab]');if(!b)return;if(sheetOpen())closeSheet();showTab(b.dataset.tab);});
   $('fab').onclick=function(){haptic();openNew();};
   var tl=$('tradeList');
-  tl.addEventListener('input',function(e){var inp=e.target.closest('[data-q]');if(!inp)return;var card=inp.closest('.tc'),t=findTrade(card.dataset.id);if(!t)return;t[inp.dataset.q]=inp.value;var c=calc(t);card.className='tc '+rowClass(c);card.querySelector('.tc-dyn').innerHTML=cardDyn(t,c,cfg());var P=portfolio();renderStrip(P);updateChrome(P);scheduleSave();});
+  tl.addEventListener('input',function(e){var inp=e.target.closest('[data-q]');if(!inp)return;var card=inp.closest('.tc');if(!card)return;
+    if(inp.dataset.q==='cmp')openLotsOf(card.dataset.pid).forEach(function(t){t.cmp=inp.value;});else{var t=findTrade(inp.dataset.lot);if(t)t.tsl=inp.value;}
+    refreshCard(card);scheduleSave();});
   tl.addEventListener('change',function(e){if(e.target.closest('[data-q]'))save();});
   tl.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target.closest('[data-q]')){e.preventDefault();e.target.blur();}});
-  tl.addEventListener('click',function(e){if(e.target.closest('input,label,[data-ga]'))return;var card=e.target.closest('.tc');if(card)openEditor(card.dataset.id);});
+  tl.addEventListener('click',function(e){
+    var mg=e.target.closest('[data-merge]');if(mg){var bak=trSnap();mergeSym(mg.dataset.merge);save();renderTrades();toast(mg.dataset.merge+' merged into one position','Undo',function(){trRestore(bak);});return;}
+    if(e.target.closest('input,label,[data-ga]'))return;var card=e.target.closest('.tc');if(!card)return;var b=e.target.closest('[data-act]'),a=b?b.dataset.act:'edit';
+    if(a==='addtr')openAddTranche(card.dataset.pid);else if(a==='sell')openSell(card.dataset.pid);else openEditor(card.dataset.id);});
   $('statusFilter').addEventListener('click',function(e){var c=e.target.closest('.chip');if(!c)return;ui.filter=c.dataset.f;syncChips();renderTrades();});
   $('search').addEventListener('input',function(e){ui.search=e.target.value;renderTrades();});
   $('sortSel').addEventListener('change',function(e){ui.listSort=e.target.value;renderTrades();});
   var sh=$('sheet');
   $('sheetClose').onclick=function(){closeSheet();};$('sheetBg').onclick=function(){closeSheet();};
   function onEd(e){
-    if(ui.sheetMode==='new'){qaPreview();return;}
-    var inp=e.target.closest('[data-e]');if(!inp||ui.sheetMode!=='edit')return;var t=findTrade(ui.editId);if(!t)return;
-    t[inp.dataset.e]=inp.value;if(inp.dataset.e==='symbol'&&e.type==='change'){t.symbol=inp.value.trim().toUpperCase();inp.value=t.symbol;}
-    refreshEditor(t);scheduleSave();
+    var mode=ui.sheetMode;
+    if(mode==='new'){qaPreview();return;}
+    if(mode==='addtr'){atPreview();return;}
+    if(mode==='sell'){slPreview();return;}
+    if(mode!=='pos')return;
+    var pe=e.target.closest('[data-pe]'),le=e.target.closest('[data-le]');
+    if(pe){var k=pe.dataset.pe,v=pe.value;if(k==='symbol'){if(e.type!=='change')return;v=v.trim().toUpperCase();pe.value=v;}lotsOf(ui.editPid).forEach(function(t){t[k]=v;});}
+    else if(le){var t=findTrade(le.dataset.lot);if(!t)return;t[le.dataset.le]=le.value;}
+    else return;
+    refreshPosSheet();scheduleSave();
   }
   sh.addEventListener('input',onEd);sh.addEventListener('change',onEd);
-  sh.addEventListener('keydown',function(e){if(e.key==='Enter'&&ui.sheetMode==='new'&&e.target.tagName==='INPUT'){e.preventDefault();qaAdd();}});
+  sh.addEventListener('keydown',function(e){if(e.key!=='Enter'||e.target.tagName!=='INPUT')return;if(ui.sheetMode==='new'){e.preventDefault();qaAdd();}else if(ui.sheetMode==='addtr'){e.preventDefault();atAdd();}else{e.preventDefault();e.target.blur();}});
   sh.addEventListener('click',function(e){
-    var b=e.target.closest('[data-sh]');if(!b)return;var a=b.dataset.sh;
+    var b=e.target.closest('[data-sh]');if(!b)return;var a=b.dataset.sh,pid=ui.editPid;
+    function lead(){return openLotsOf(pid)[0]||lotsOf(pid)[0];}
     if(a==='cancel'||a==='done'){closeSheet();return;}
     if(a==='add'){qaAdd();return;}
-    var t=findTrade(ui.editId);if(!t)return;
-    if(a==='del'){var idx=state.trades.indexOf(t);state.trades.splice(idx,1);save();closeSheet();haptic();toast(symOf(t)+' deleted','Undo',function(){state.trades.splice(Math.min(idx,state.trades.length),0,t);save();refreshCurrent();});}
-    else if(a==='dup'){var n=Object.assign({},t,{id:uid(),date:todayISO(),exitDate:'',exitPrice:'',notes:''});state.trades.splice(state.trades.indexOf(t)+1,0,n);save();closeSheet();toast(symOf(t)+' duplicated','Edit',function(){openEditor(n.id);});}
-    else if(a==='close'){
-      if(num(t.exitPrice)!==null){var ox=t.exitPrice,od=t.exitDate;t.exitPrice='';t.exitDate='';save();openEditor(t.id);toast(symOf(t)+' re-opened','Undo',function(){t.exitPrice=ox;t.exitDate=od;save();if(sheetOpen())openEditor(t.id);else refreshCurrent();});}
-      else{if(num(t.cmp)===null){toast('Enter CMP first');return;}t.exitPrice=t.cmp;t.exitDate=todayISO();save();haptic();openEditor(t.id);toast(symOf(t)+' closed at '+fmtPx(num(t.cmp)),'Undo',function(){t.exitPrice='';t.exitDate='';save();if(sheetOpen())openEditor(t.id);else refreshCurrent();});}
-    }
+    if(a==='atok'){atAdd();return;}
+    if(a==='sellok'){slDo();return;}
+    if(a==='back'){var l=lead();if(l)openEditor(l.id);else closeSheet();return;}
+    if(a==='addtr'){openAddTranche(pid);return;}
+    if(a==='sell'){openSell(pid);return;}
+    if(a==='sellall'||a==='sellclr'){document.querySelectorAll('#sheetBody [data-sq]').forEach(function(inp){var t=findTrade(inp.dataset.sq);inp.value=(a==='sellall'&&t)?num(t.qty):'';});slPreview();return;}
+    if(a==='sqall'){var inp=document.querySelector('#sheetBody [data-sq="'+b.dataset.lot+'"]'),tq=findTrade(b.dataset.lot);if(inp&&tq)inp.value=num(tq.qty);slPreview();return;}
+    if(a==='closeall'){closeAllAtCmp(pid);return;}
+    if(a==='merge'){var bk=trSnap();mergePositions(pid,b.dataset.other);save();openEditor(lead().id);toast('Merged into one position','Undo',function(){trRestore(bk);});return;}
+    if(a==='deltr'){var t=findTrade(b.dataset.lot);if(!t)return;var bk2=trSnap();state.trades.splice(state.trades.indexOf(t),1);save();haptic();var rest=lotsOf(pid);if(rest.length)openEditor(rest[0].id);else closeSheet();toast(trLabel(t)+' of '+plainSym(t)+' deleted','Undo',function(){trRestore(bk2);});return;}
+    if(a==='undosell'){var s=findTrade(b.dataset.lot);if(!s)return;var bk3=trSnap();undoSell(state.trades,s);save();openEditor(lead().id);toast('Sell undone','Undo',function(){trRestore(bk3);});return;}
+    if(a==='delpos'){var bk4=trSnap(),nm=plainSym(lead()||{});state.trades=state.trades.filter(function(t){return pidOf(t)!==pid;});save();closeSheet();haptic();toast(nm+' deleted','Undo',function(){trRestore(bk4);});return;}
   });
   var sz=$('sizerCard');
   sz.addEventListener('input',function(){calcSizer();});sz.addEventListener('change',function(){calcSizer();});
   sz.addEventListener('click',function(e){if(!e.target.closest('#szAdd'))return;var r=calcSizer();if(!r){toast('Enter entry and a stop-loss below it');return;}if(!r.q){toast('Quantity is 0 under your rules');return;}
     var t=blankTrade();t.symbol=($('szSym').value||'NEW').trim().toUpperCase();t.date=todayISO();t.qty=String(r.q);t.bp=String(r.e);t.isl=String(r.sl);t.cmp=String(r.e);t.target=r.tg!==null?String(r.tg):'';t.product=r.prod;
-    state.trades.unshift(t);save();haptic();updateChrome();toast(t.symbol+' \u00d7 '+r.q+' added','View',function(){showTab('trades');});});
+    var jp=openPosFor(t.symbol);if(jp){var ld=openLotsOf(jp)[0];t.pid=jp;t.tr=String(nextTr(jp));['sector','setup','market','exchange'].forEach(function(k){t[k]=t[k]||ld[k];});t.cmp=ld.cmp||t.cmp;if(!t.target)t.target=ld.target;}else{t.pid=t.id;t.tr='1';}
+    state.trades.unshift(t);save();haptic();updateChrome();toast(t.symbol+' \u00d7 '+r.q+(jp?' added as tranche '+trLabel(t):' added'),'View',function(){showTab('trades');});});
   $('moreSeg').addEventListener('click',function(e){var b=e.target.closest('button[data-m]');if(!b)return;ui.more=b.dataset.m;renderMore();try{window.scrollTo(0,0);}catch(err){}});
   var ms=$('more_settings');
   function applyFunds(){var a=num(state.settings.availFunds);if(a===null)return;state.settings.capital=deriveCapital(a).capital;var ci=document.querySelector('input[data-s="capital"]');if(ci)ci.value=state.settings.capital;}

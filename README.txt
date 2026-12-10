@@ -20,7 +20,19 @@ APP MAP
   More    : Position sizer | Settings & data | Help & glossary.
   Chat    : Ask Kavach - offline questions on your own data ("If I sell X at 210?").
 
-NEW METRICS: SQN, recovery factor, break-even win rate, trade frequency, drawdown curve,
+NEW IN v7 - TRANCHES (scale in / scale out):
+  * Add tranche: Trades > position card > "+ Add tranche". Each buy (T1, T2, T3...) keeps
+    its OWN buy price, initial SL and trailing SL. The card shows a Kite-style average price.
+  * Sell: "Sell" on the card. Choose Oldest first (FIFO), Highest SL first, Lowest buy first,
+    Pro-rata, or set the quantity per tranche yourself. Preview shows P&L and R per tranche.
+  * Every sell is kept in the history and can be undone (Undo on the sell row).
+  * Trail SL for one tranche or all of them; "Merge" joins two separate entries of the
+    same stock into one position. DP charge is applied once per stock per sell day.
+  * Ask Kavach understands: "Sell 100 ZETWERK T2 at 210", "Trail ZETWERK T1 SL to 190",
+    "Add 50 ZETWERK at 195 SL 186", "What is a tranche".
+  * Old trades and backups still work - each old trade simply becomes a 1-tranche position.
+
+PREVIOUS METRICS: SQN, recovery factor, break-even win rate, trade frequency, drawdown curve,
   rolling win rate, monthly calendar, target capture, exit-type analysis, stress test,
   target progress, position ageing, profit give-back, exposure by setup/market.
 
